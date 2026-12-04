@@ -110,22 +110,6 @@
                                         </div>
                                     </th>
                                     <th class="py-3 px-3 whitespace-nowrap">订单日期</th>
-                                    <th class="py-3 px-3 text-center whitespace-nowrap relative">
-                                        <div class="flex items-center justify-center gap-1">
-                                            <span>状态</span>
-                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer hover:text-[#1c7ffd]" onclick="toggleArchiveFilter(event)"></i>
-                                        </div>
-                                        <div id="archiveFilter" class="hidden fixed z-50 bg-white border border-gray-200 rounded shadow-lg p-3 w-[150px] text-left">
-                                            <div class="space-y-2 mb-3">
-                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="archive-check w-3.5 h-3.5" value="已归档"> 已归档</label>
-                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="archive-check w-3.5 h-3.5" value="未归档"> 未归档</label>
-                                            </div>
-                                            <div class="flex justify-end gap-3">
-                                                <button type="button" class="text-[#1c7ffd] text-[13px]" onclick="applyArchiveFilter()">确定</button>
-                                                <button type="button" class="text-[#606266] text-[13px] hover:text-[#1c7ffd]" onclick="resetArchiveFilter()">重置</button>
-                                            </div>
-                                        </div>
-                                    </th>
                                     <th class="py-3 px-3 whitespace-nowrap cursor-pointer select-none" onclick="toggleSort()">创建时间<i id="sortIcon" class="fa-solid fa-arrow-down-short-wide text-[11px] ml-1 text-[#1c7ffd]"></i></th>
                                     <th class="py-3 px-3 text-center whitespace-nowrap">操作</th>
                                 </tr>
@@ -156,20 +140,21 @@
         </main>
     </div>
 
-    <!-- 归档确认弹窗 -->
-    <div id="archiveModal" class="fixed inset-0 z-[60] hidden">
-        <div class="absolute inset-0 bg-black/50" onclick="closeArchiveModal()"></div>
+    <!-- 删除确认弹窗 -->
+    <div id="deleteModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeDelete()"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] bg-white rounded-lg shadow-2xl">
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-                <span id="archiveModalTitle" class="font-medium text-[#303133]">归档确认</span>
-                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeArchiveModal()"></i>
+                <span class="font-medium text-[#303133]">删除确认</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeDelete()"></i>
             </div>
             <div class="p-6 text-[#606266] text-[13px] leading-6">
-                <div id="archiveModalText"></div>
+                确定要删除该合同吗？删除后不可恢复。
+                <div id="deleteTarget" class="mt-3 text-[#303133]"></div>
             </div>
             <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200">
-                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeArchiveModal()">取消</button>
-                <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="confirmArchive()">确定</button>
+                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeDelete()">取消</button>
+                <button class="h-8 px-5 bg-red-500 text-white rounded hover:bg-red-600 transition-colors text-[13px]" onclick="confirmDelete()">确定删除</button>
             </div>
         </div>
     </div>
@@ -190,7 +175,6 @@
             <div class="bg-white rounded-lg shadow-sm p-5">
                 <div class="flex items-center gap-3">
                     <h3 id="drawerName" class="text-[16px] font-bold text-[#303133] leading-7">-</h3>
-                    <span id="drawerArchiveState" class="inline-flex items-center justify-center h-5 px-2.5 rounded-sm text-[12px] whitespace-nowrap bg-gray-100 text-gray-500">-</span>
                 </div>
                 <div id="drawerNo" class="mt-1 text-[#909399] text-[13px]">-</div>
             </div>
@@ -228,9 +212,6 @@
             </div>
         </div>
 
-        <div class="border-t border-gray-200 bg-white px-6 py-3 flex items-center justify-end shrink-0">
-            <button type="button" id="drawerArchiveBtn" class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="requestArchiveFromDrawer()">归档</button>
-        </div>
     </div>
 
     <!-- 轻提示 -->
@@ -245,7 +226,7 @@
         const contractRows = [
             {
                 id: 1, order: 'DD20261128001', product: '企业公共信用核验接口', partner: '铜陵市大数据中心',
-                isPublic: '允许公示', orderDate: '2026-11-28', applyTime: '2026-11-28 10:20', archived: false,
+                isPublic: '允许公示', orderDate: '2026-11-28', applyTime: '2026-11-28 10:20',
                 name: '企业信用数据产品交易合同', no: 'TLHT-2026-1128-001', credit: '12340700MB1A2B3C4D',
                 contact: '王敏', phone: '0562-5880123', amount: '12.00', period: '2026-12-01 至 2027-11-30',
                 summary: '就企业公共信用数据核验服务达成合作，用于城市信用监测场景。',
@@ -257,7 +238,7 @@
             },
             {
                 id: 2, order: 'DD20261115002', product: '环卫收运运行监管API', partner: '铜陵市环境卫生管理处',
-                isPublic: '不允许公示', orderDate: '2026-11-15', applyTime: '2026-11-15 09:10', archived: true,
+                isPublic: '不允许公示', orderDate: '2026-11-15', applyTime: '2026-11-15 09:10',
                 name: '环卫收运监管接口采购合同', no: 'TLHT-2026-1115-003', credit: '12340700MB3E8F9G1H',
                 contact: '刘洋', phone: '0562-5880345', amount: '6.80', period: '2026-11-20 至 2027-11-19',
                 summary: '采购环卫收运运行监管接口，用于环卫作业车辆与收运路线运行监测。',
@@ -269,7 +250,7 @@
             },
             {
                 id: 3, order: 'DD20261120003', product: '城市运行综合分析报告', partner: '铜陵市城市管理局',
-                isPublic: '允许公示', orderDate: '2026-11-20', applyTime: '2026-11-20 09:30', archived: false,
+                isPublic: '允许公示', orderDate: '2026-11-20', applyTime: '2026-11-20 09:30',
                 name: '城市运行数据综合分析服务合同', no: 'TLHT-2026-1120-007', credit: '12340700MB6M7N8P9Q',
                 contact: '周涛', phone: '0562-5880678', amount: '13.40', period: '2026-11-25 至 2027-11-24',
                 summary: '汇聚城市运行多源数据，输出城市运行综合分析报告数据产品。',
@@ -281,7 +262,7 @@
             },
             {
                 id: 4, order: 'DD20261201004', product: '智慧园林资源空间分析产品', partner: '铜陵市园林绿化管理处',
-                isPublic: '不允许公示', orderDate: '2026-12-01', applyTime: '2026-12-01 14:20', archived: false,
+                isPublic: '不允许公示', orderDate: '2026-12-01', applyTime: '2026-12-01 14:20',
                 name: '智慧园林资源空间分析数据服务合同', no: 'TLHT-2026-1201-004', credit: '12340700MB7P8Q9R1S',
                 contact: '陈晨', phone: '0562-5880789', amount: '8.50', period: '2026-12-10 至 2027-12-09',
                 summary: '为园林绿化资源空间分析场景提供数据产品与接口服务。',
@@ -293,7 +274,7 @@
             },
             {
                 id: 5, order: 'DD20261110005', product: '停充一体化运营分析报告', partner: '铜陵市停车管理服务中心',
-                isPublic: '允许公示', orderDate: '2026-11-10', applyTime: '2026-11-10 11:30', archived: true,
+                isPublic: '允许公示', orderDate: '2026-11-10', applyTime: '2026-11-10 11:30',
                 name: '停充一体化运营分析服务合同', no: 'TLHT-2026-1110-005', credit: '12340700MB8Q9R1S2T',
                 contact: '吴磊', phone: '0562-5880890', amount: '9.60', period: '2026-11-20 至 2027-11-19',
                 summary: '围绕停车与充电一体化运营场景提供分析报告数据产品。',
@@ -305,7 +286,7 @@
             },
             {
                 id: 6, order: 'DD20261130006', product: '城市交通流量分析接口', partner: '铜陵市交通运输局',
-                isPublic: '允许公示', orderDate: '2026-11-30', applyTime: '2026-11-30 09:20', archived: false,
+                isPublic: '允许公示', orderDate: '2026-11-30', applyTime: '2026-11-30 09:20',
                 name: '城市交通流量数据服务合同', no: 'TLHT-2026-1130-006', credit: '12340700MB5K4L5M6N',
                 contact: '孙悦', phone: '0562-5880567', amount: '11.20', period: '2026-12-10 至 2027-12-09',
                 summary: '为交通运行监测与路网分析场景提供城市交通流量数据接口服务。',
@@ -317,7 +298,7 @@
             },
             {
                 id: 7, order: 'DD20261028005', product: '企业公共信用核验接口', partner: '铜陵市发展和改革委员会',
-                isPublic: '不允许公示', orderDate: '2026-10-28', applyTime: '2026-10-28 16:40', archived: true,
+                isPublic: '不允许公示', orderDate: '2026-10-28', applyTime: '2026-10-28 16:40',
                 name: '公共信用核验接口服务合同', no: 'TLHT-2026-1030-005', credit: '12340700MB4H1J2K3L',
                 contact: '赵磊', phone: '0562-5880456', amount: '15.00', period: '2026-11-01 至 2027-10-31',
                 summary: '为发展改革业务场景提供企业公共信用核验接口调用服务。',
@@ -329,7 +310,7 @@
             }
         ];
 
-        const uiState = { statuses: [], publics: [], sortDir: 'desc' };
+        const uiState = { publics: [], sortDir: 'desc' };
         let pendingId = null;
         let toastTimer = null;
 
@@ -339,13 +320,6 @@
             toast.classList.remove('hidden');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
-        }
-
-        function archiveBadge(archived) {
-            if (archived) {
-                return `<span class="inline-flex items-center justify-center h-6 px-2.5 bg-green-50 text-green-600 border border-green-200 rounded-sm text-[12px] whitespace-nowrap"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已归档</span>`;
-            }
-            return `<span class="inline-flex items-center justify-center h-6 px-2.5 bg-orange-50 text-orange-600 border border-orange-200 rounded-sm text-[12px] whitespace-nowrap"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>未归档</span>`;
         }
 
         function publicSwitch(row) {
@@ -360,7 +334,6 @@
             if (!row) return;
             row.isPublic = row.isPublic === '允许公示' ? '不允许公示' : '允许公示';
             renderTable();
-            syncDrawerState();
             showToast(row.isPublic === '允许公示' ? '已开启公示' : '已关闭公示');
         }
 
@@ -369,13 +342,11 @@
             const product = document.getElementById('productInput').value.trim().toLowerCase();
             const partner = document.getElementById('partnerInput').value.trim().toLowerCase();
             const rows = contractRows.filter((row) => {
-                const archiveState = row.archived ? '已归档' : '未归档';
                 const matchOrder = !order || row.order.toLowerCase().indexOf(order) > -1;
                 const matchProduct = !product || row.product.toLowerCase().indexOf(product) > -1;
                 const matchPartner = !partner || row.partner.toLowerCase().indexOf(partner) > -1;
                 const matchPublic = !uiState.publics.length || uiState.publics.indexOf(row.isPublic) > -1;
-                const matchStatus = !uiState.statuses.length || uiState.statuses.indexOf(archiveState) > -1;
-                return matchOrder && matchProduct && matchPartner && matchPublic && matchStatus;
+                return matchOrder && matchProduct && matchPartner && matchPublic;
             });
             rows.sort((a, b) => uiState.sortDir === 'asc'
                 ? a.applyTime.localeCompare(b.applyTime)
@@ -388,7 +359,7 @@
             const body = document.getElementById('contractBody');
             document.getElementById('totalCount').textContent = rows.length;
             if (!rows.length) {
-                body.innerHTML = `<tr><td colspan="9" class="py-16 text-center text-gray-400">
+                body.innerHTML = `<tr><td colspan="8" class="py-16 text-center text-gray-400">
                     <div class="flex flex-col items-center justify-center">
                         <i class="fa-regular fa-folder-open text-4xl mb-2 text-gray-300"></i>
                         <span class="text-[13px]">暂无数据</span>
@@ -404,47 +375,13 @@
                     <td class="py-3 px-3 whitespace-nowrap">${row.partner}</td>
                     <td class="py-3 px-3 text-center whitespace-nowrap">${publicSwitch(row)}</td>
                     <td class="py-3 px-3 whitespace-nowrap">${row.orderDate}</td>
-                    <td class="py-3 px-3 text-center whitespace-nowrap">${archiveBadge(row.archived)}</td>
                     <td class="py-3 px-3 whitespace-nowrap">${row.applyTime}</td>
                     <td class="py-3 px-3 whitespace-nowrap">
                         <button type="button" class="text-[#1c7ffd] hover:text-blue-700" onclick="openContractDrawer(${row.id})">查看</button>
-                        <a href="javascript:void(0)" class="text-[#1c7ffd] hover:text-blue-700 ml-3" onclick="openArchiveModal(${row.id})">${row.archived ? '取消归档' : '归档'}</a>
+                        <a href="javascript:void(0)" class="text-red-500 hover:text-red-600 ml-3" onclick="openDelete(${row.id})">删除</a>
                     </td>
                 </tr>
             `).join('');
-        }
-
-        function toggleArchiveFilter(e) {
-            e.stopPropagation();
-            const panel = document.getElementById('archiveFilter');
-            if (!panel.classList.contains('hidden')) {
-                panel.classList.add('hidden');
-                return;
-            }
-            panel.classList.remove('hidden');
-            const rect = e.currentTarget.getBoundingClientRect();
-            const panelWidth = panel.offsetWidth;
-            const panelHeight = panel.offsetHeight;
-            const left = Math.min(rect.left, window.innerWidth - panelWidth - 8);
-            let top = rect.bottom + 4;
-            if (top + panelHeight > window.innerHeight - 8) {
-                top = Math.max(8, rect.top - panelHeight - 4);
-            }
-            panel.style.left = Math.max(8, left) + 'px';
-            panel.style.top = top + 'px';
-        }
-
-        function applyArchiveFilter() {
-            uiState.statuses = Array.prototype.map.call(document.querySelectorAll('.archive-check:checked'), (box) => box.value);
-            document.getElementById('archiveFilter').classList.add('hidden');
-            renderTable();
-        }
-
-        function resetArchiveFilter() {
-            document.querySelectorAll('.archive-check').forEach((box) => { box.checked = false; });
-            uiState.statuses = [];
-            document.getElementById('archiveFilter').classList.add('hidden');
-            renderTable();
         }
 
         function togglePublicFilter(e) {
@@ -487,36 +424,31 @@
             renderTable();
         }
 
-        function openArchiveModal(id) {
+        function openDelete(id) {
             const row = contractRows.find((item) => item.id === id);
             if (!row) {
                 return;
             }
             pendingId = id;
-            document.getElementById('archiveModalTitle').textContent = row.archived ? '取消归档确认' : '归档确认';
-            document.getElementById('archiveModalText').textContent = row.archived
-                ? `确认取消归档合同《${row.name}》吗？`
-                : `确认归档合同《${row.name}》吗？归档后可在已归档列表中查看。`;
-            document.getElementById('archiveModal').classList.remove('hidden');
+            document.getElementById('deleteTarget').textContent = `产品名称：${row.product}　　订单编号：${row.order}`;
+            document.getElementById('deleteModal').classList.remove('hidden');
         }
 
-        function closeArchiveModal() {
-            document.getElementById('archiveModal').classList.add('hidden');
+        function closeDelete() {
+            document.getElementById('deleteModal').classList.add('hidden');
             pendingId = null;
         }
 
-        function confirmArchive() {
-            const row = contractRows.find((item) => item.id === pendingId);
-            if (!row) {
-                closeArchiveModal();
+        function confirmDelete() {
+            const index = contractRows.findIndex((item) => item.id === pendingId);
+            if (index === -1) {
+                closeDelete();
                 return;
             }
-            row.archived = !row.archived;
-            const message = row.archived ? '合同已归档' : '已取消归档';
-            closeArchiveModal();
+            contractRows.splice(index, 1);
+            closeDelete();
             renderTable();
-            syncDrawerState();
-            showToast(message);
+            showToast('合同已删除');
         }
 
         const materials = [
@@ -561,18 +493,6 @@
             </div>`;
         }
 
-        function syncDrawerState() {
-            if (currentDrawerId === null) {
-                return;
-            }
-            const row = contractRows.find((item) => item.id === currentDrawerId);
-            if (!row) {
-                return;
-            }
-            document.getElementById('drawerArchiveState').innerHTML = archiveBadge(row.archived);
-            document.getElementById('drawerArchiveBtn').textContent = row.archived ? '取消归档' : '归档';
-        }
-
         function openContractDrawer(id) {
             const row = contractRows.find((item) => item.id === id);
             if (!row) {
@@ -611,7 +531,6 @@
             `).join('');
 
             document.getElementById('drawerRecords').innerHTML = renderDrawerRecords(row);
-            syncDrawerState();
 
             document.getElementById('drawerOverlay').classList.remove('hidden');
             const drawer = document.getElementById('contractDrawer');
@@ -628,13 +547,6 @@
             setTimeout(() => overlay.classList.add('hidden'), 300);
         }
 
-        function requestArchiveFromDrawer() {
-            if (currentDrawerId === null) {
-                return;
-            }
-            openArchiveModal(currentDrawerId);
-        }
-
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 closeContractDrawer();
@@ -649,20 +561,14 @@
             document.getElementById('orderInput').value = '';
             document.getElementById('productInput').value = '';
             document.getElementById('partnerInput').value = '';
-            uiState.statuses = [];
             uiState.publics = [];
             uiState.sortDir = 'desc';
-            document.querySelectorAll('.archive-check').forEach((box) => { box.checked = false; });
             document.querySelectorAll('.public-check').forEach((box) => { box.checked = false; });
             document.getElementById('sortIcon').className = 'fa-solid fa-arrow-down-short-wide text-[11px] ml-1 text-[#1c7ffd]';
             renderTable();
         }
 
         document.addEventListener('click', function (e) {
-            const archivePanel = document.getElementById('archiveFilter');
-            if (archivePanel && !archivePanel.classList.contains('hidden') && !archivePanel.contains(e.target) && !e.target.classList.contains('fa-filter')) {
-                archivePanel.classList.add('hidden');
-            }
             const publicPanel = document.getElementById('publicFilter');
             if (publicPanel && !publicPanel.classList.contains('hidden') && !publicPanel.contains(e.target) && !e.target.classList.contains('fa-filter')) {
                 publicPanel.classList.add('hidden');
