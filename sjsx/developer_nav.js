@@ -6,7 +6,7 @@ const developerTopNavItems = [
     { id: 'model', label: '数据产品中心', href: 'model_market.html?nav=model-market' },
     { id: 'approval', label: '审批中心', href: 'data_resource_apply.html?nav=initiated-resource' },
     { id: 'monitor', label: '运营监控中心', href: 'call_alarm.html?nav=monitor-call' },
-    { id: 'help', label: '运营管理中心', href: 'contract_apply.html?nav=contract-apply' }
+    { id: 'help', label: '运营管理中心', href: 'contract_apply.html?nav=contract-apply', badge: true }
 ];
 
 const developerSideNavMap = {
@@ -150,10 +150,11 @@ const developerSideNavMap = {
             type: 'group',
             label: '合同管理',
             icon: 'fa-file-signature',
+            badge: true,
             children: [
-                { type: 'link', label: '合同录入', href: 'contract_apply.html?nav=contract-apply', navKey: 'contract-apply' },
-                { type: 'link', label: '合同审核', href: 'contract_audit.html?nav=contract-audit', navKey: 'contract-audit' },
-                { type: 'link', label: '合同管理', href: 'contract_manage.html?nav=contract-archive', navKey: 'contract-archive' }
+                { type: 'link', label: '合同录入', href: 'contract_apply.html?nav=contract-apply', navKey: 'contract-apply', badge: true },
+                { type: 'link', label: '合同审核', href: 'contract_audit.html?nav=contract-audit', navKey: 'contract-audit', badge: true },
+                { type: 'link', label: '合同管理', href: 'contract_manage.html?nav=contract-archive', navKey: 'contract-archive', badge: true }
             ]
         },
         { type: 'link', label: '帮助中心', href: 'help_center.html?nav=help', navKey: 'help', icon: 'fa-circle-question' }
@@ -283,6 +284,7 @@ function renderDeveloperTopNav(state) {
                 }"
             >
                 ${item.label}
+                ${item.badge ? '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#f5453f] text-white text-[10px] font-bold leading-none">新</span>' : ''}
             </a>
         `;
     }).join('');
@@ -332,6 +334,7 @@ function renderDeveloperNavItem(item, state, isChild = false) {
         >
             ${iconHtml}
             <span>${item.label}</span>
+            ${item.badge ? '<span class="inline-flex items-center justify-center w-4 h-4 ml-1.5 rounded-full bg-[#f5453f] text-white text-[10px] font-bold leading-none shrink-0">新</span>' : ''}
         </a>
     `;
 }
@@ -360,6 +363,7 @@ function renderDeveloperSideNav(state) {
                                 <div class="flex items-center">
                                     <i class="fa-solid ${item.icon || 'fa-folder'} w-5 text-center mr-2 text-lg"></i>
                                     <span>${item.label}</span>
+                                    ${item.badge ? '<span class="inline-flex items-center justify-center w-4 h-4 ml-1.5 rounded-full bg-[#f5453f] text-white text-[10px] font-bold leading-none shrink-0">新</span>' : ''}
                                 </div>
                                 <i id="nav-group-arrow-${groupId}" class="fa-solid ${groupActive ? 'fa-angle-down' : 'fa-angle-right'} text-gray-400 text-xs transition-transform duration-200"></i>
                             </div>
