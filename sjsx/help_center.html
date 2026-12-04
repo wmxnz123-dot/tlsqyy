@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 运营管理中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 自定义滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href=\'my_messages.html\'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+<!-- 左侧导航 -->
+<aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+    <div id="developer-side-nav" class="py-4"></div>
+</aside>
+
+<script src="./developer_nav.js?v=20261214"></script>
+
+<!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5] relative">
+<div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <!-- 面包屑 -->
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>运营管理中心</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">帮助中心</span>
+            </div>
+
+            <!-- 核心内容容器 -->
+            <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
+                
+                <!-- 搜索区 -->
+                <div class="bg-white rounded p-6 shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex items-center gap-4">
+                    <input type="text" placeholder="请输入" class="w-[300px] h-9 px-3 border border-gray-300 rounded text-[14px] text-gray-700 focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                    <button class="h-9 px-6 bg-[#1c7ffd] text-white rounded text-[14px] hover:bg-blue-500 transition-colors shadow-sm">搜索</button>
+                </div>
+
+                <!-- 列表区 -->
+                <div class="bg-white rounded shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="flex-1">
+                        <!-- Item 1 -->
+                        <div class="flex items-center justify-between p-5 border-b border-gray-100 hover:bg-gray-50 transition-colors group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full border border-[#1c7ffd] text-[#1c7ffd] flex items-center justify-center text-[12px] font-medium shrink-0">?</div>
+                                <span class="text-[14px] text-[#303133]">忘记密码怎么办？</span>
+                            </div>
+                            <button onclick="openDrawer('忘记密码怎么办？', '请联系系统管理员重置密码，或者在登录页面点击“忘记密码”进行自助找回。')" class="text-[#1c7ffd] text-[14px] opacity-80 group-hover:opacity-100 transition-opacity">查看解答>></button>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="flex items-center justify-between p-5 border-b border-gray-100 hover:bg-gray-50 transition-colors group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full border border-[#1c7ffd] text-[#1c7ffd] flex items-center justify-center text-[12px] font-medium shrink-0">?</div>
+                                <span class="text-[14px] text-[#303133]">如何上传数据文件？</span>
+                            </div>
+                            <button onclick="openDrawer('如何上传数据文件？', '进入数据管理模块，点击“上传文件”，选择本地文件后提交。')" class="text-[#1c7ffd] text-[14px] opacity-80 group-hover:opacity-100 transition-opacity">查看解答>></button>
+                        </div>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div class="p-4 border-t border-gray-100 flex justify-end items-center text-[#606266] text-sm shrink-0">
+                        <span class="mr-4">共 2 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 抽屉遮罩 -->
+    <div id="drawerOverlay" class="fixed inset-0 bg-black/40 z-40 hidden backdrop-blur-[1px] transition-opacity" onclick="closeDrawer()"></div>
+    
+    <!-- 抽屉内容 -->
+    <div id="detailDrawer" class="fixed top-0 right-0 w-[600px] h-full bg-[#f0f2f5] z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+        <!-- Header -->
+        <div class="h-14 bg-white border-b border-gray-100 flex items-center justify-between px-6 shrink-0 shadow-sm relative z-10">
+            <span class="font-bold text-[#303133] text-[16px]">问题解答详情</span>
+            <button onclick="closeDrawer()" class="text-gray-400 hover:text-[#1c7ffd] transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+            <!-- 问题 -->
+            <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-[#1c7ffd] text-white flex items-center justify-center text-[12px] font-medium shrink-0 mt-0.5">?</div>
+                <h3 id="drawerQuestionTitle" class="text-[16px] font-bold text-[#303133] leading-7">如何上传数据文件？</h3>
+            </div>
+            
+            <!-- 解答 -->
+            <div class="bg-white p-5 rounded shadow-sm border border-gray-100 flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-[#5a8bfb] text-white flex items-center justify-center text-[12px] font-medium shrink-0 mt-0.5">答</div>
+                <p id="drawerAnswerContent" class="text-[14px] text-[#606266] leading-7">进入数据管理模块，点击“上传文件”，选择本地文件后提交。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openDrawer(question, answer) {
+            // 更新抽屉内容
+            document.getElementById('drawerQuestionTitle').textContent = question;
+            document.getElementById('drawerAnswerContent').textContent = answer;
+            
+            // 显示抽屉
+            const overlay = document.getElementById('drawerOverlay');
+            const drawer = document.getElementById('detailDrawer');
+            if(overlay && drawer) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => { drawer.classList.remove('translate-x-full'); }, 10);
+            }
+        }
+        
+        function closeDrawer() {
+            const overlay = document.getElementById('drawerOverlay');
+            const drawer = document.getElementById('detailDrawer');
+            if(overlay && drawer) {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => { overlay.classList.add('hidden'); }, 300);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 我的接口</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <!-- 面包屑 -->
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>开发中心</span>
+                <span class="mx-2">/</span>
+                <span>在线开发管理</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">我的接口</span>
+            </div>
+
+            <!-- 核心内容容器 -->
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                <!-- 搜索区 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
+                    <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">接口名称：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">所属任务：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right"></i> 重置
+                            </button>
+                            <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-magnifying-glass"></i> 查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 列表区 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6 min-h-0">
+                    <div class="flex justify-between items-center mb-4 shrink-0">
+                        <h2 class="text-[15px] font-medium text-[#303133]">我的接口</h2>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-rotate-right text-gray-400 cursor-pointer hover:text-[#1c7ffd]"></i>
+                            <i class="fa-solid fa-gear text-gray-400 cursor-pointer hover:text-[#1c7ffd]"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium sticky top-0 z-10 shadow-[0_1px_0_0_#f0f0f0]">
+                                <tr>
+                                    <th class="py-3 px-4 w-16 text-center">序号</th>
+                                    <th class="py-3 px-4">接口名称</th>
+                                    <th class="py-3 px-4">所属任务</th>
+                                    <th class="py-3 px-4">任务ID</th>
+                                    <th class="py-3 px-4 text-center relative">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <span>是否公开</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer" onclick="toggleColumnFilter('isPublicFilter', event)"></i>
+                                        </div>
+                                        <div id="isPublicFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[140px]">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 是</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 否</label>
+                                            </div>
+                                            <div class="flex justify-end gap-2">
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('isPublicFilter')">确定</button>
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('isPublicFilter')">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-4 text-center relative">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <span>状态</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer" onclick="toggleColumnFilter('statusFilter', event)"></i>
+                                        </div>
+                                        <div id="statusFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[160px]">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 已上线</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 已下线</label>
+                                            </div>
+                                            <div class="flex justify-end gap-2">
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('statusFilter')">确定</button>
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('statusFilter')">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-4">更新时间 <i class="fa-solid fa-sort text-gray-300 ml-1"></i></th>
+                                    <th class="py-3 px-4 text-center w-[200px]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-center">1</td>
+                                    <td class="py-3 px-4">公积金开户信息查询接口</td>
+                                    <td class="py-3 px-4">客户域数据服务化</td>
+                                    <td class="py-3 px-4 font-mono text-[#303133]">CJ20261112001</td>
+                                    <td class="py-3 px-4 text-center">是</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <span class="inline-flex items-center justify-center h-6 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px] border border-green-200">
+                                            <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已上线
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4">2026-07-12 14:20:00</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <a href="#" onclick="openApiDetailDrawer(); return false;" class="text-[#1c7ffd] hover:underline">查看</a>
+                                            <button class="text-[#1c7ffd] hover:underline" onclick="showConfirm('确定下线该接口吗？下线后调用方将无法继续调用', function(){ showAlert('接口已下线'); })">下线</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-center">2</td>
+                                    <td class="py-3 px-4">企业工商信息核验接口</td>
+                                    <td class="py-3 px-4">营销域流量服务化</td>
+                                    <td class="py-3 px-4 font-mono text-[#303133]">CJ20261115002</td>
+                                    <td class="py-3 px-4 text-center">否</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <span class="inline-flex items-center justify-center h-6 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px] border border-green-200">
+                                            <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已上线
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4">2026-07-09 10:05:30</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <a href="#" onclick="openApiDetailDrawer(); return false;" class="text-[#1c7ffd] hover:underline">查看</a>
+                                            <button class="text-[#1c7ffd] hover:underline" onclick="showConfirm('确定下线该接口吗？下线后调用方将无法继续调用', function(){ showAlert('接口已下线'); })">下线</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-center">3</td>
+                                    <td class="py-3 px-4">社保缴纳明细查询接口</td>
+                                    <td class="py-3 px-4">客户域数据服务化</td>
+                                    <td class="py-3 px-4 font-mono text-[#303133]">CJ20261112001</td>
+                                    <td class="py-3 px-4 text-center">否</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <span class="inline-flex items-center justify-center h-6 px-2.5 bg-gray-50 text-gray-500 rounded-sm text-[12px] border border-gray-200">
+                                            <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已下线
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4">2026-06-28 09:15:00</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <a href="#" onclick="openApiDetailDrawer(); return false;" class="text-[#1c7ffd] hover:underline">查看</a>
+                                            <span class="text-[#c0c4cc] cursor-not-allowed">下线</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 3 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 操作确认弹窗 -->
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-30 z-[70] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[420px] overflow-hidden">
+            <div class="px-6 py-5 flex items-center gap-3 border-b border-gray-100">
+                <i class="fa-solid fa-circle-question text-orange-500 text-2xl"></i>
+                <span id="confirmMessage" class="text-[#303133] text-[15px]"></span>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white">
+                <button class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm" onclick="closeConfirm()">取 消</button>
+                <button class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm" id="confirmOkBtn">确 定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 操作提示弹窗 -->
+    <div id="alertModal" class="fixed inset-0 bg-black bg-opacity-30 z-[70] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[400px] overflow-hidden">
+            <div class="px-6 py-5 flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-green-500 text-2xl"></i>
+                <span id="alertMessage" class="text-[#303133] text-[15px]"></span>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white border-t border-gray-100">
+                <button class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm" onclick="closeAlert()">确 定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 接口详情抽屉遮罩 -->
+    <div id="apiDetailOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-[60] hidden" onclick="closeApiDetailDrawer()"></div>
+
+    <!-- 接口详情抽屉 -->
+    <div id="apiDetailDrawer" class="fixed top-0 right-0 h-full w-[980px] max-w-[100vw] bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="h-14 border-b border-gray-100 flex items-center justify-between px-6 shrink-0">
+            <span class="font-medium text-[#303133]">接口详情</span>
+            <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-[#1c7ffd] text-lg" onclick="closeApiDetailDrawer()"></i>
+        </div>
+
+        <div class="flex-1 overflow-y-auto bg-[#f5f7fa]">
+            <!-- 头部信息 -->
+            <div class="bg-white px-6 pt-5 pb-4 border-b border-gray-100">
+                <div class="flex items-start justify-between gap-4 flex-wrap">
+                    <div>
+                        <h2 class="text-[18px] font-bold text-[#303133]">公积金开户信息查询接口</h2>
+                        <div class="mt-2 text-[12.5px] text-[#909399]">接口编码 <span class="text-[#606266]">api_CJ20261112001_001</span> · 来源表 <span class="text-[#606266]">crm.customer</span></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 h-6 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px] border border-green-200">
+                            <i class="fa-solid fa-circle text-[8px]"></i>已上线
+                        </span>
+                    </div>
+                </div>
+                <!-- 标签页 -->
+                <div class="flex border-b border-gray-100 mt-4 -mb-4">
+                    <div id="adt-tab-overview" class="pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer text-[14px]" onclick="switchApiDetailTab('overview')">概览</div>
+                    <div id="adt-tab-fields" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchApiDetailTab('fields')">字段与条件</div>
+                    <div id="adt-tab-sql" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchApiDetailTab('sql')">生成的 SQL</div>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <!-- 概览 -->
+                <div id="adt-overview">
+                    <div class="flex flex-col gap-4">
+                        <div class="bg-white rounded-lg p-5 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-[#303133] text-[15px]">调用信息</h3>
+                                <span class="inline-flex items-center gap-1.5 h-6 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px] border border-green-200"><i class="fa-solid fa-circle text-[8px]"></i>已上线</span>
+                            </div>
+                            <div class="grid grid-cols-[110px_1fr] gap-y-3 text-[13px]">
+                                <span class="text-[#909399] text-right pr-4">请求方式</span><span class="text-[#1c7ffd]">POST</span>
+                                <span class="text-[#909399] text-right pr-4">请求地址</span><span class="text-[#303133] break-all">/open/api/customer/openAccount</span>
+                                <span class="text-[#909399] text-right pr-4">所属任务名称</span><span class="text-[#303133]">客户域数据服务化</span>
+                                <span class="text-[#909399] text-right pr-4">所属任务ID</span><span class="text-[#303133]">CJ20261112001</span>
+                                <span class="text-[#909399] text-right pr-4">参数位置</span><span class="text-[#303133]">请求体 JSON</span>
+                                <span class="text-[#909399] text-right pr-4">参数键</span><span class="text-[#303133]">params</span>
+                                <span class="text-[#909399] text-right pr-4">分页</span><span class="text-[#303133]">开启</span>
+                                <span class="text-[#909399] text-right pr-4">分页参数</span><span class="text-[#303133]">pageCurrent / pageSize 必填</span>
+                                <span class="text-[#909399] text-right pr-4">生效版本</span><span class="inline-flex items-center justify-center h-5 px-2 bg-purple-50 text-purple-600 rounded-sm text-[12px] border border-purple-200">v1.0.0</span>
+                                <span class="text-[#909399] text-right pr-4">创建者</span><span class="text-[#303133]">张伟</span>
+                                <span class="text-[#909399] text-right pr-4">所属部门</span><span class="text-[#303133]">数据资源部</span>
+                            </div>
+                            <div class="border-t border-gray-100 mt-4 pt-4">
+                                <div class="text-[13px] font-medium text-[#303133] mb-2">调用示例</div>
+                                <pre class="bg-[#f8f8f9] border border-gray-200 rounded-lg p-4 text-[12.5px] leading-6 text-[#606266] overflow-x-auto whitespace-pre-wrap">curl -X POST 'https://gw.example.com/open/api/customer/openAccount' \
+  -H 'Content-Type: application/json' \
+  -H 'X-App-Key: your-app-key' \
+  -d '{
+    "params": { "city": "济南", "member_level": 3 },
+    "pageCurrent": 1,
+    "pageSize": 10
+  }'</pre>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-5 shadow-sm">
+                            <h3 class="font-bold text-[#303133] text-[15px] mb-4">来源表与授权</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-[13px] text-[#606266]">
+                                    <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                        <tr>
+                                            <th class="py-2.5 px-3">表</th>
+                                            <th class="py-2.5 px-3">数据源信息</th>
+                                            <th class="py-2.5 px-3">别名</th>
+                                            <th class="py-2.5 px-3">角色</th>
+                                            <th class="py-2.5 px-3">归属部门</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2.5 px-3">crm.customer</td>
+                                            <td class="py-2.5 px-3">crm_mysql / MYSQL</td>
+                                            <td class="py-2.5 px-3">t1</td>
+                                            <td class="py-2.5 px-3"><span class="inline-flex items-center justify-center h-5 px-2 bg-blue-50 text-[#1c7ffd] rounded-sm text-[12px] border border-blue-200">主表</span></td>
+                                            <td class="py-2.5 px-3">数据资源部（知会）</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="border-t border-gray-100 mt-4 pt-4">
+                                <div class="grid grid-cols-[110px_1fr] gap-y-3 text-[13px]">
+                                    <span class="text-[#909399] text-right pr-4">数据源地址</span><span class="text-[#303133]">10.20.30.11:3306</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 字段与条件 -->
+                <div id="adt-fields" class="hidden space-y-4">
+                    <div class="bg-white rounded-lg p-5 shadow-sm">
+                        <h3 class="font-bold text-[#303133] text-[15px] mb-3">查询条件</h3>
+                        <div class="bg-blue-50 border border-blue-100 text-[#1d4ed8] rounded-md px-3 py-2 text-[12.5px] mb-3 leading-6">调用方只传参数值；表、过滤列和操作符由契约固定，平台以绑定变量执行，调用方不能传列名、表达式或排序。</div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-[13px] text-[#606266]">
+                                <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                    <tr>
+                                        <th class="py-2.5 px-3">参数名</th>
+                                        <th class="py-2.5 px-3">字段</th>
+                                        <th class="py-2.5 px-3">操作符</th>
+                                        <th class="py-2.5 px-3">类型</th>
+                                        <th class="py-2.5 px-3">必填</th>
+                                        <th class="py-2.5 px-3">示例值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">city</td><td class="py-2.5 px-3">city</td><td class="py-2.5 px-3">=</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">是</td><td class="py-2.5 px-3">济南</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">member_level</td><td class="py-2.5 px-3">member_level</td><td class="py-2.5 px-3">=</td><td class="py-2.5 px-3">整数</td><td class="py-2.5 px-3">否</td><td class="py-2.5 px-3">3</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-[12px] text-[#909399] mt-2">必填参数缺失直接 400；可选参数未传时该条件整段省略，不会退化为恒真条件。</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-5 shadow-sm">
+                        <h3 class="font-bold text-[#303133] text-[15px] mb-3">输出字段</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-[13px] text-[#606266]">
+                                <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                    <tr>
+                                        <th class="py-2.5 px-3">字段</th>
+                                        <th class="py-2.5 px-3">类型</th>
+                                        <th class="py-2.5 px-3">中文名</th>
+                                        <th class="py-2.5 px-3">JSON 形态</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">user_id</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">用户ID</td><td class="py-2.5 px-3">string</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">user_name</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">用户名</td><td class="py-2.5 px-3">string</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">mobile</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">手机号</td><td class="py-2.5 px-3">string</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">city</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">城市</td><td class="py-2.5 px-3">string</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">member_level</td><td class="py-2.5 px-3">整数</td><td class="py-2.5 px-3">会员等级</td><td class="py-2.5 px-3">integer</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="py-2.5 px-3">create_time</td><td class="py-2.5 px-3">时间</td><td class="py-2.5 px-3">创建时间</td><td class="py-2.5 px-3">string(yyyy-MM-dd HH:mm:ss)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-[12px] text-[#909399] mt-2">字段全部来自已选表的列，顺序即响应列顺序；发布后不可调整，变更需新版本。</div>
+                    </div>
+                </div>
+
+                <!-- 生成的 SQL -->
+                <div id="adt-sql" class="hidden space-y-4">
+                    <div class="bg-white rounded-lg p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-[#303133] text-[15px]">平台生成的 SQL</h3>
+                            <span class="inline-flex items-center justify-center h-5 px-2 bg-gray-100 text-gray-500 rounded-sm text-[12px]">只读</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-100 text-[#1d4ed8] rounded-md px-3 py-2 text-[12.5px] mb-3 leading-6">接口每次调用执行这份由契约生成的 SQL，调用方不能修改表、关联、字段、排序或过滤列。</div>
+                        <pre class="bg-[#f8f8f9] border border-gray-200 rounded-lg p-4 text-[12.5px] leading-6 text-[#606266] overflow-x-auto whitespace-pre-wrap">SELECT t1.user_id, t1.user_name, t1.mobile, t1.city, t1.member_level, t1.create_time
+FROM crm.customer t1
+WHERE t1.city = :city
+  AND t1.member_level = :member_level
+ORDER BY t1.create_time DESC</pre>
+                        <div class="grid grid-cols-[110px_1fr] gap-y-3 text-[13px] mt-4">
+                            <span class="text-[#909399] text-right pr-4">校验和</span><span class="text-[#303133] break-all">sha256:9f2c1b7e4a5d6c8031e7b2a4c9d1f6e8</span>
+                            <span class="text-[#909399] text-right pr-4">分页</span><span class="text-[#303133]">LIMIT :offset, :pageSize</span>
+                        </div>
+                        <div class="border-t border-gray-100 mt-4 pt-4">
+                            <div class="text-[13px] font-medium text-[#303133] mb-2">表与关联</div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-[13px] text-[#606266]">
+                                    <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                        <tr>
+                                            <th class="py-2.5 px-3">别名</th>
+                                            <th class="py-2.5 px-3">角色</th>
+                                            <th class="py-2.5 px-3">表</th>
+                                            <th class="py-2.5 px-3">关联方式</th>
+                                            <th class="py-2.5 px-3">关联条件</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100"><td class="py-2.5 px-3">t1</td><td class="py-2.5 px-3"><span class="inline-flex items-center justify-center h-5 px-2 bg-blue-50 text-[#1c7ffd] rounded-sm text-[12px] border border-blue-200">主表</span></td><td class="py-2.5 px-3">crm.customer</td><td class="py-2.5 px-3">—</td><td class="py-2.5 px-3">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-100 mt-4 pt-4">
+                            <div class="text-[13px] font-medium text-[#303133] mb-2">排序</div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-[13px] text-[#606266]">
+                                    <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                        <tr>
+                                            <th class="py-2.5 px-3">别名</th>
+                                            <th class="py-2.5 px-3">表</th>
+                                            <th class="py-2.5 px-3">排序字段</th>
+                                            <th class="py-2.5 px-3">方向</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100"><td class="py-2.5 px-3">t1</td><td class="py-2.5 px-3">crm.customer</td><td class="py-2.5 px-3">create_time</td><td class="py-2.5 px-3">DESC</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-5 shadow-sm">
+                        <h3 class="font-bold text-[#303133] text-[15px] mb-3">响应示例</h3>
+                        <pre class="bg-[#f8f8f9] border border-gray-200 rounded-lg p-4 text-[12.5px] leading-6 text-[#606266] overflow-x-auto whitespace-pre-wrap">{
+  "code": 200,
+  "message": "ok",
+  "data": {
+    "pageCurrent": 1,
+    "pageSize": 10,
+    "total": 128,
+    "rows": [
+      {
+        "user_id": "U100231",
+        "user_name": "张*",
+        "mobile": "138****0001",
+        "city": "济南",
+        "member_level": 3,
+        "create_time": "2026-05-12 09:30:00"
+      }
+    ]
+  }
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3 shrink-0 bg-white">
+            <button onclick="closeApiDetailDrawer()" class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm bg-white">关 闭</button>
+        </div>
+    </div>
+
+    <script>
+        function openApiDetailDrawer() {
+            document.getElementById('apiDetailOverlay').classList.remove('hidden');
+            var drawer = document.getElementById('apiDetailDrawer');
+            setTimeout(function () { drawer.classList.remove('translate-x-full'); }, 10);
+        }
+
+        function closeApiDetailDrawer() {
+            document.getElementById('apiDetailDrawer').classList.add('translate-x-full');
+            setTimeout(function () {
+                document.getElementById('apiDetailOverlay').classList.add('hidden');
+            }, 300);
+        }
+
+        function switchApiDetailTab(tabName) {
+            var tabs = ['overview', 'fields', 'sql'];
+            tabs.forEach(function (t) {
+                var tabEl = document.getElementById('adt-tab-' + t);
+                var contentEl = document.getElementById('adt-' + t);
+                if (t === tabName) {
+                    tabEl.className = 'pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer text-[14px]';
+                    contentEl.classList.remove('hidden');
+                } else {
+                    tabEl.className = 'pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]';
+                    contentEl.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+
+    <script>
+        function toggleColumnFilter(id, event) {
+            event.stopPropagation();
+            const el = document.getElementById(id);
+            document.querySelectorAll('[id$="Filter"]').forEach(f => {
+                if (f.id !== id) f.classList.add('hidden');
+            });
+            el.classList.toggle('hidden');
+        }
+        function closeColumnFilter(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showConfirm(message, onOk) {
+            document.getElementById('confirmMessage').textContent = message;
+            document.getElementById('confirmOkBtn').onclick = function() {
+                closeConfirm();
+                if (onOk) onOk();
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function showAlert(message) {
+            document.getElementById('alertMessage').textContent = message;
+            document.getElementById('alertModal').classList.remove('hidden');
+        }
+
+        function closeAlert() {
+            document.getElementById('alertModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

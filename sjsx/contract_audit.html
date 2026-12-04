@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 合同审核</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>运营管理中心</span>
+                <span class="mx-2">/</span>
+                <span>合同管理</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">合同审核</span>
+            </div>
+
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                <!-- Tab -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] px-6 pt-4 shrink-0">
+                    <div class="flex border-b border-gray-100">
+                        <div id="pendingTab" class="pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer transition-colors" onclick="switchTab('pending')">待审核</div>
+                        <div id="approvedTab" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors" onclick="switchTab('approved')">已审核</div>
+                    </div>
+                </div>
+
+                <!-- 筛选 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
+                    <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">订单编号：</label>
+                            <input id="orderInput" type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">产品名称：</label>
+                            <input id="productInput" type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">数据需方：</label>
+                            <input id="partnerInput" type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                        </div>
+                        <div class="col-span-3 flex justify-end gap-3">
+                            <button onclick="applyFilter()" class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-magnifying-glass"></i> 查询
+                            </button>
+                            <button onclick="resetFilter()" class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right"></i> 重置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 合同审核列表 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 id="auditListTitle" class="font-bold text-[#303133]">待审核列表</h3>
+                        <div class="flex gap-3 text-gray-400">
+                            <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd] transition-colors" onclick="renderAll()"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-x-auto min-h-0">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap w-[60px]">序号</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">订单编号</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">产品名称</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">数据需方</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap relative">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <span>是否允许公示</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer hover:text-[#1c7ffd]" onclick="togglePublicFilter(event)"></i>
+                                        </div>
+                                        <div id="publicFilter" class="hidden fixed z-50 bg-white border border-gray-200 rounded shadow-lg p-3 w-[130px] text-left">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="public-check w-3.5 h-3.5" value="允许公示"> 是</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="public-check w-3.5 h-3.5" value="不允许公示"> 否</label>
+                                            </div>
+                                            <div class="flex justify-end gap-3">
+                                                <button type="button" class="text-[#1c7ffd] text-[13px]" onclick="applyPublicFilter()">确定</button>
+                                                <button type="button" class="text-[#606266] text-[13px] hover:text-[#1c7ffd]" onclick="resetPublicFilter()">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-3 whitespace-nowrap">订单日期</th>
+                                    <th id="statusTh" class="py-3 px-3 text-center whitespace-nowrap relative">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <span>状态</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer hover:text-[#1c7ffd]" onclick="toggleStatusFilter(event)"></i>
+                                        </div>
+                                        <div id="statusFilter" class="hidden fixed z-50 bg-white border border-gray-200 rounded shadow-lg p-3 w-[160px] text-left">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="待审核"> 待审核</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已通过"> 已通过</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已驳回"> 已驳回</label>
+                                            </div>
+                                            <div class="flex justify-end gap-3">
+                                                <button type="button" class="text-[#1c7ffd] text-[13px]" onclick="applyStatusFilter()">确定</button>
+                                                <button type="button" class="text-[#606266] text-[13px] hover:text-[#1c7ffd]" onclick="resetStatusFilter()">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-3 whitespace-nowrap cursor-pointer select-none" onclick="toggleSort()">创建时间<i id="sortIcon" class="fa-solid fa-arrow-down-short-wide text-[11px] ml-1 text-[#1c7ffd]"></i></th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody" class="divide-y divide-gray-100"></tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm shrink-0">
+                        <span class="mr-4">共 <span id="auditCount">0</span> 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 抽屉遮罩 -->
+    <div id="contractDrawerOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-40 hidden" onclick="closeContractDrawer()"></div>
+
+    <!-- 合同详情/审核抽屉 -->
+    <div id="contractDrawer" class="fixed top-0 right-0 w-[720px] max-w-[94vw] h-full bg-white z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+        <div class="h-[46px] bg-white border-b border-gray-200 flex items-center justify-between px-6 shrink-0">
+            <span id="drawerTitle" class="text-[#303133] text-[14px] font-medium">合同详情</span>
+            <button type="button" onclick="closeContractDrawer()" class="text-gray-400 hover:text-[#1c7ffd] transition-colors"><i class="fa-solid fa-xmark text-[16px]"></i></button>
+        </div>
+        <div id="contractDrawerSummary" class="px-6 py-5 bg-[#fafafa] border-b border-gray-100 shrink-0"></div>
+        <div class="flex items-center gap-8 px-6 border-b border-gray-100 bg-white shrink-0">
+            <div id="drawerTabBasic" class="py-3 text-[14px] text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer" onclick="switchDrawerTab('basic')">基本信息</div>
+            <div id="drawerTabAudit" class="py-3 text-[14px] text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors" onclick="switchDrawerTab('audit')">审批记录</div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6">
+            <div id="drawerBasic"></div>
+            <div id="drawerAudit" class="hidden"></div>
+        </div>
+        <div id="drawerFooter" class="hidden border-t border-gray-200 bg-white px-6 py-4 shrink-0">
+            <div class="flex justify-end gap-3">
+                <button type="button" class="h-8 px-5 border border-red-400 text-red-500 rounded hover:bg-red-50 transition-colors text-[13px]" onclick="rejectContract()">驳回</button>
+                <button type="button" class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="approveContract()">通过</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 轻提示 -->
+    <div id="toast" class="fixed top-[70px] right-6 z-[80] hidden">
+        <div class="bg-[#303133] text-white text-[13px] px-4 py-2.5 rounded-md shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-[#1c7ffd]"></i>
+            <span id="toastText"></span>
+        </div>
+    </div>
+
+    <script>
+        const auditData = [
+            {
+                id: 1, order: 'DD20261128001', product: '企业公共信用核验接口', partner: '铜陵市大数据中心',
+                isPublic: '允许公示', orderDate: '2026-11-28', status: '待审核', applyTime: '2026-11-28 10:20',
+                contractFile: '企业公共信用核验接口_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-11-28 10:20', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-11-29 09:40', text: '受理合同录入，待审核', type: 'accept' }
+                ]
+            },
+            {
+                id: 2, order: 'DD20261115002', product: '环卫收运运行监管API', partner: '铜陵市环境卫生管理处',
+                isPublic: '不允许公示', orderDate: '2026-11-15', status: '已通过', applyTime: '2026-11-15 09:10',
+                contractFile: '环卫收运运行监管API_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-11-15 09:10', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-11-16 10:05', text: '受理合同录入，待审核', type: 'accept' },
+                    { role: '监管机构·李静', time: '2026-11-19 14:30', text: '审核通过，已发布', type: 'pass' }
+                ]
+            },
+            {
+                id: 3, order: 'DD20261120003', product: '城市运行综合分析报告', partner: '铜陵市城市管理局',
+                isPublic: '允许公示', orderDate: '2026-11-20', status: '已通过', applyTime: '2026-11-20 09:30',
+                contractFile: '城市运行综合分析报告_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-11-20 09:30', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-11-21 10:15', text: '受理合同录入，待审核', type: 'accept' },
+                    { role: '监管机构·李静', time: '2026-11-22 16:00', text: '审核通过，已发布', type: 'pass' }
+                ]
+            },
+            {
+                id: 4, order: 'DD20261201004', product: '智慧园林资源空间分析产品', partner: '铜陵市园林绿化管理处',
+                isPublic: '不允许公示', orderDate: '2026-12-01', status: '待审核', applyTime: '2026-12-01 14:20',
+                contractFile: '智慧园林资源空间分析产品_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-12-01 14:20', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-12-02 09:10', text: '受理合同录入，待审核', type: 'accept' }
+                ]
+            },
+            {
+                id: 5, order: 'DD20261110005', product: '停充一体化运营分析报告', partner: '铜陵市停车管理服务中心',
+                isPublic: '允许公示', orderDate: '2026-11-10', status: '已驳回', applyTime: '2026-11-10 11:30',
+                contractFile: '停充一体化运营分析报告_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-11-10 11:30', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-11-11 09:00', text: '受理合同录入，待审核', type: 'accept' },
+                    { role: '监管机构·李静', time: '2026-11-12 10:20', text: '审核驳回', type: 'revert' }
+                ]
+            },
+            {
+                id: 6, order: 'DD20261130006', product: '城市交通流量分析接口', partner: '铜陵市交通运输局',
+                isPublic: '允许公示', orderDate: '2026-11-30', status: '待审核', applyTime: '2026-11-30 09:20',
+                contractFile: '城市交通流量分析接口_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-11-30 09:20', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-12-01 09:30', text: '受理合同录入，待审核', type: 'accept' }
+                ]
+            },
+            {
+                id: 7, order: 'DD20261028005', product: '企业公共信用核验接口', partner: '铜陵市发展和改革委员会',
+                isPublic: '不允许公示', orderDate: '2026-10-28', status: '已通过', applyTime: '2026-10-28 16:40',
+                contractFile: '企业公共信用核验接口_交易合同.pdf', otherFile: '', remark: '',
+                records: [
+                    { role: '运营机构·张伟', time: '2026-10-28 16:40', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构·李静', time: '2026-10-29 09:00', text: '受理合同录入，待审核', type: 'accept' },
+                    { role: '监管机构·李静', time: '2026-10-30 15:00', text: '审核通过，已发布', type: 'pass' }
+                ]
+            }
+        ];
+
+        const uiState = { statuses: [], publics: [], sortDir: 'desc' };
+        let activeTab = 'pending';
+        let currentAuditId = null;
+        let currentAuditMode = false;
+        let toastTimer = null;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 2000);
+        }
+
+        function nowStr() {
+            const d = new Date();
+            const pad = function (n) { return String(n).padStart(2, '0'); };
+            return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        }
+
+        function statusBadge(status) {
+            const map = {
+                '待审核': 'bg-orange-50 text-orange-600 border-orange-200',
+                '已通过': 'bg-green-50 text-green-600 border-green-200',
+                '已驳回': 'bg-red-50 text-red-600 border-red-200'
+            };
+            const cls = map[status] || 'bg-gray-100 text-gray-500 border-gray-200';
+            return '<span class="inline-flex items-center justify-center h-6 px-2.5 ' + cls + ' rounded-sm text-[12px] border">' +
+                '<i class="fa-solid fa-circle text-[8px] mr-1.5"></i>' + status + '</span>';
+        }
+
+        function renderAll() {
+            const order = document.getElementById('orderInput').value.trim().toLowerCase();
+            const product = document.getElementById('productInput').value.trim().toLowerCase();
+            const partner = document.getElementById('partnerInput').value.trim().toLowerCase();
+            const showStatus = activeTab !== 'pending';
+            document.getElementById('statusTh').classList.toggle('hidden', !showStatus);
+
+            const visible = auditData.filter(function (item) {
+                const matchOrder = !order || item.order.toLowerCase().indexOf(order) > -1;
+                const matchProduct = !product || item.product.toLowerCase().indexOf(product) > -1;
+                const matchPartner = !partner || item.partner.toLowerCase().indexOf(partner) > -1;
+                const matchPublic = !uiState.publics.length || uiState.publics.indexOf(item.isPublic) > -1;
+                const matchStatus = !showStatus || !uiState.statuses.length || uiState.statuses.indexOf(item.status) > -1;
+                const matchTab = activeTab === 'pending' ? item.status === '待审核' : item.status !== '待审核';
+                return matchOrder && matchProduct && matchPartner && matchPublic && matchStatus && matchTab;
+            });
+
+            visible.sort(function (a, b) {
+                return uiState.sortDir === 'asc' ? a.applyTime.localeCompare(b.applyTime) : b.applyTime.localeCompare(a.applyTime);
+            });
+
+            const body = document.getElementById('auditTableBody');
+            if (!visible.length) {
+                body.innerHTML = '<tr><td colspan="' + (showStatus ? 9 : 8) + '" class="py-16 text-center text-gray-400">' +
+                    '<div class="flex flex-col items-center justify-center">' +
+                    '<i class="fa-regular fa-folder-open text-4xl mb-2 text-gray-300"></i>' +
+                    '<span class="text-[13px]">暂无数据</span>' +
+                    '</div></td></tr>';
+                document.getElementById('auditCount').textContent = '0';
+                return;
+            }
+
+            body.innerHTML = visible.map(function (item, index) {
+                const actions = item.status === '待审核'
+                    ? '<button type="button" onclick="openContractDrawer(' + item.id + ', true)" class="text-[#1c7ffd] hover:text-blue-700">审核</button>'
+                    : '<button type="button" onclick="openContractDrawer(' + item.id + ', false)" class="text-[#1c7ffd] hover:text-blue-700">查看</button>';
+                return '<tr class="hover:bg-gray-50 transition-colors">' +
+                    '<td class="py-3 px-3 text-center whitespace-nowrap">' + (index + 1) + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + item.order + '</td>' +
+                    '<td class="py-3 px-3 text-[#303133] whitespace-nowrap">' + item.product + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + item.partner + '</td>' +
+                    '<td class="py-3 px-3 text-center whitespace-nowrap">' + (item.isPublic === '允许公示' ? '是' : '否') + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + item.orderDate + '</td>' +
+                    (showStatus ? '<td class="py-3 px-3 text-center whitespace-nowrap">' + statusBadge(item.status) + '</td>' : '') +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + item.applyTime + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + actions + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            document.getElementById('auditCount').textContent = visible.length;
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            const pendingTab = document.getElementById('pendingTab');
+            const approvedTab = document.getElementById('approvedTab');
+            const activeCls = ['text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium'];
+            const normalCls = 'text-[#606266]';
+            if (tab === 'pending') {
+                pendingTab.classList.add(...activeCls);
+                pendingTab.classList.remove(normalCls);
+                approvedTab.classList.remove(...activeCls);
+                approvedTab.classList.add(normalCls);
+            } else {
+                approvedTab.classList.add(...activeCls);
+                approvedTab.classList.remove(normalCls);
+                pendingTab.classList.remove(...activeCls);
+                pendingTab.classList.add(normalCls);
+            }
+            document.getElementById('auditListTitle').textContent = tab === 'pending' ? '待审核列表' : '已审核列表';
+            renderAll();
+        }
+
+        function applyFilter() {
+            renderAll();
+        }
+
+        function resetFilter() {
+            document.getElementById('orderInput').value = '';
+            document.getElementById('productInput').value = '';
+            document.getElementById('partnerInput').value = '';
+            uiState.statuses = [];
+            uiState.publics = [];
+            uiState.sortDir = 'desc';
+            document.querySelectorAll('.status-check').forEach(function (box) { box.checked = false; });
+            document.querySelectorAll('.public-check').forEach(function (box) { box.checked = false; });
+            document.getElementById('sortIcon').className = 'fa-solid fa-arrow-down-short-wide text-[11px] ml-1 text-[#1c7ffd]';
+            renderAll();
+        }
+
+        function toggleStatusFilter(e) {
+            e.stopPropagation();
+            const panel = document.getElementById('statusFilter');
+            if (!panel.classList.contains('hidden')) {
+                panel.classList.add('hidden');
+                return;
+            }
+            panel.classList.remove('hidden');
+            const rect = e.currentTarget.getBoundingClientRect();
+            const panelWidth = panel.offsetWidth;
+            const panelHeight = panel.offsetHeight;
+            let left = Math.min(rect.left, window.innerWidth - panelWidth - 8);
+            let top = rect.bottom + 4;
+            if (top + panelHeight > window.innerHeight - 8) {
+                top = Math.max(8, rect.top - panelHeight - 4);
+            }
+            panel.style.left = Math.max(8, left) + 'px';
+            panel.style.top = top + 'px';
+        }
+
+        function togglePublicFilter(e) {
+            e.stopPropagation();
+            const panel = document.getElementById('publicFilter');
+            if (!panel.classList.contains('hidden')) {
+                panel.classList.add('hidden');
+                return;
+            }
+            panel.classList.remove('hidden');
+            const rect = e.currentTarget.getBoundingClientRect();
+            const panelWidth = panel.offsetWidth;
+            const panelHeight = panel.offsetHeight;
+            let left = Math.min(rect.left, window.innerWidth - panelWidth - 8);
+            let top = rect.bottom + 4;
+            if (top + panelHeight > window.innerHeight - 8) {
+                top = Math.max(8, rect.top - panelHeight - 4);
+            }
+            panel.style.left = Math.max(8, left) + 'px';
+            panel.style.top = top + 'px';
+        }
+
+        function applyPublicFilter() {
+            uiState.publics = Array.prototype.map.call(document.querySelectorAll('.public-check:checked'), function (box) {
+                return box.value;
+            });
+            document.getElementById('publicFilter').classList.add('hidden');
+            renderAll();
+        }
+
+        function resetPublicFilter() {
+            document.querySelectorAll('.public-check').forEach(function (box) { box.checked = false; });
+            uiState.publics = [];
+            document.getElementById('publicFilter').classList.add('hidden');
+            renderAll();
+        }
+
+        function applyStatusFilter() {
+            uiState.statuses = Array.prototype.map.call(document.querySelectorAll('.status-check:checked'), function (box) {
+                return box.value;
+            });
+            document.getElementById('statusFilter').classList.add('hidden');
+            renderAll();
+        }
+
+        function resetStatusFilter() {
+            document.querySelectorAll('.status-check').forEach(function (box) { box.checked = false; });
+            uiState.statuses = [];
+            document.getElementById('statusFilter').classList.add('hidden');
+            renderAll();
+        }
+
+        function toggleSort() {
+            uiState.sortDir = uiState.sortDir === 'desc' ? 'asc' : 'desc';
+            const icon = document.getElementById('sortIcon');
+            icon.className = 'fa-solid ' + (uiState.sortDir === 'desc' ? 'fa-arrow-down-short-wide' : 'fa-arrow-up-short-wide') + ' text-[11px] ml-1 text-[#1c7ffd]';
+            renderAll();
+        }
+
+        function drawerField(label, value, extraCls) {
+            return '<div class="flex ' + (extraCls || '') + '">' +
+                '<span class="text-[#909399] w-[80px] shrink-0">' + label + '：</span>' +
+                '<span class="text-[#303133] flex-1 break-all">' + value + '</span>' +
+                '</div>';
+        }
+
+        function getStatusClass(status) {
+            return {
+                '待审核': 'text-orange-600',
+                '已通过': 'text-green-600',
+                '已驳回': 'text-red-500'
+            }[status] || 'text-[#606266]';
+        }
+
+        function buildSummary(item) {
+            return '<div class="flex items-start justify-between gap-6">' +
+                    '<div class="flex items-center gap-3 min-w-0">' +
+                        '<div class="w-9 h-9 rounded-full bg-[#eaf3ff] flex items-center justify-center shrink-0">' +
+                            '<i class="fa-solid fa-file-signature text-[#1c7ffd] text-[16px]"></i>' +
+                        '</div>' +
+                        '<div class="min-w-0">' +
+                            '<div class="text-[16px] font-bold text-[#303133] leading-6 truncate">' + item.product + '</div>' +
+                            '<div class="text-[13px] text-[#909399] mt-1 truncate">数据需方：' + item.partner + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="text-right shrink-0">' +
+                        '<div class="text-[13px] ' + getStatusClass(item.status) + ' flex items-center justify-end gap-1.5">' +
+                            '<i class="fa-solid fa-circle text-[7px]"></i>' + item.status +
+                        '</div>' +
+                        '<div class="text-[13px] text-[#909399] mt-2">创建时间：' + item.applyTime + '</div>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function buildBasic(item) {
+            const publicCls = item.isPublic === '允许公示' ? 'text-green-600' : 'text-[#909399]';
+            return '<div class="text-[14px] font-bold text-[#303133] mb-3">合同信息</div>' +
+                '<div class="bg-[#fafafa] border border-gray-100 rounded p-5 grid grid-cols-2 gap-y-5 gap-x-8 text-[13px]">' +
+                    drawerField('订单编号', item.order) +
+                    drawerField('产品名称', item.product) +
+                    drawerField('数据需方', item.partner) +
+                    drawerField('是否允许公示', '<span class="' + publicCls + '">' + (item.isPublic === '允许公示' ? '是' : '否') + '</span>') +
+                    drawerField('订单日期', item.orderDate) +
+                    drawerField('创建时间', item.applyTime) +
+                    drawerField('合同文件', '<span class="text-[#1c7ffd]">' + item.contractFile + '</span>', 'col-span-2') +
+                    drawerField('其他文件', item.otherFile || '—', 'col-span-2') +
+                    drawerField('备注', item.remark || '—', 'col-span-2') +
+                '</div>';
+        }
+
+        const RECORD_STYLE = {
+            submit: { cls: 'bg-blue-50 text-[#1c7ffd]', icon: 'fa-paper-plane' },
+            accept: { cls: 'bg-blue-50 text-[#1c7ffd]', icon: 'fa-inbox' },
+            pass: { cls: 'bg-green-50 text-green-600', icon: 'fa-check' },
+            revert: { cls: 'bg-red-50 text-red-500', icon: 'fa-xmark' }
+        };
+
+        function buildAudit(item) {
+            const records = item.records || [];
+            if (!records.length) {
+                return '<div class="text-[#909399] text-[13px]">暂无审批记录</div>';
+            }
+            return records.map(function (r, index) {
+                const style = RECORD_STYLE[r.type] || RECORD_STYLE.submit;
+                const isLast = index === records.length - 1;
+                return '<div class="flex gap-3">' +
+                    '<div class="flex flex-col items-center shrink-0">' +
+                    '<div class="w-7 h-7 rounded-full ' + style.cls + ' flex items-center justify-center text-[12px]">' +
+                    '<i class="fa-solid ' + style.icon + '"></i>' +
+                    '</div>' +
+                    (isLast ? '' : '<div class="w-px flex-1 bg-gray-200 my-1"></div>') +
+                    '</div>' +
+                    '<div class="flex-1 ' + (isLast ? 'pb-0' : 'pb-5') + ' min-w-0">' +
+                    '<div class="flex items-center justify-between gap-3 mb-1">' +
+                    '<span class="text-[#303133] font-medium text-[13px]">' + r.role + '</span>' +
+                    '<span class="text-[#909399] text-[12px] shrink-0">' + r.time + '</span>' +
+                    '</div>' +
+                    '<div class="text-[#606266] text-[13px]">' + r.text + '</div>' +
+                    '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        function switchDrawerTab(tab) {
+            const basicTab = document.getElementById('drawerTabBasic');
+            const auditTab = document.getElementById('drawerTabAudit');
+            const basicPane = document.getElementById('drawerBasic');
+            const auditPane = document.getElementById('drawerAudit');
+            const activeCls = 'py-3 text-[14px] text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer';
+            const normalCls = 'py-3 text-[14px] text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors';
+            basicTab.className = tab === 'basic' ? activeCls : normalCls;
+            auditTab.className = tab === 'audit' ? activeCls : normalCls;
+            basicPane.classList.toggle('hidden', tab !== 'basic');
+            auditPane.classList.toggle('hidden', tab !== 'audit');
+        }
+
+        function openContractDrawer(id, auditMode) {
+            const item = auditData.find(function (row) { return row.id === id; });
+            if (!item) {
+                return;
+            }
+            currentAuditId = id;
+            currentAuditMode = !!auditMode && item.status === '待审核';
+
+            document.getElementById('drawerTitle').textContent = currentAuditMode ? '合同审核' : '合同详情';
+            document.getElementById('contractDrawerSummary').innerHTML = buildSummary(item);
+            document.getElementById('drawerBasic').innerHTML = buildBasic(item);
+            document.getElementById('drawerAudit').innerHTML = buildAudit(item);
+            switchDrawerTab('basic');
+            document.getElementById('drawerFooter').classList.toggle('hidden', !currentAuditMode);
+
+            document.getElementById('contractDrawerOverlay').classList.remove('hidden');
+            const drawer = document.getElementById('contractDrawer');
+            setTimeout(function () { drawer.classList.remove('translate-x-full'); }, 10);
+        }
+
+        function closeContractDrawer() {
+            const overlay = document.getElementById('contractDrawerOverlay');
+            const drawer = document.getElementById('contractDrawer');
+            if (!drawer) {
+                return;
+            }
+            drawer.classList.add('translate-x-full');
+            setTimeout(function () { overlay.classList.add('hidden'); }, 300);
+        }
+
+        function approveContract() {
+            const item = auditData.find(function (row) { return row.id === currentAuditId; });
+            if (!item) {
+                return;
+            }
+            item.status = '已通过';
+            item.records.push({ role: '监管机构·李静', time: nowStr(), text: '审核通过，已发布', type: 'pass' });
+            closeContractDrawer();
+            renderAll();
+            showToast('审核已通过');
+        }
+
+        function rejectContract() {
+            const item = auditData.find(function (row) { return row.id === currentAuditId; });
+            if (!item) {
+                return;
+            }
+            item.status = '已驳回';
+            item.records.push({ role: '监管机构·李静', time: nowStr(), text: '审核驳回', type: 'revert' });
+            closeContractDrawer();
+            renderAll();
+            showToast('已驳回');
+        }
+
+        document.addEventListener('click', function (e) {
+            const statusPanel = document.getElementById('statusFilter');
+            if (statusPanel && !statusPanel.classList.contains('hidden') && !statusPanel.contains(e.target) && !e.target.classList.contains('fa-filter')) {
+                statusPanel.classList.add('hidden');
+            }
+            const publicPanel = document.getElementById('publicFilter');
+            if (publicPanel && !publicPanel.classList.contains('hidden') && !publicPanel.contains(e.target) && !e.target.classList.contains('fa-filter')) {
+                publicPanel.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeContractDrawer();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 接口开发</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+        /* ===== 以下样式照搬 zxkf.html「选择开发方式」页面 ===== */
+        .zx-page{--primary:#1677ff;--primary-hover:#4096ff;--border:#e6e8eb;--border-strong:#d0d5dd;--text:#1f2329;--sub:#646a73;--muted:#98a2b3;color:var(--text);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+        .zx-page h2{margin:0;font-weight:600}
+        .zx-page .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+        .zx-page .page-head h2{font-size:19px;margin-bottom:3px}
+        .zx-page .page-head .sub{font-size:12.5px;color:var(--sub)}
+        .zx-page .head-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+        .zx-page .tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;border:1px solid transparent;white-space:nowrap;line-height:1}
+        .zx-page .tag.blue{background:#e8f2ff;color:#1677ff}
+        .zx-page .tag.green{background:#e9f7ef;color:#0f8a52}
+        .zx-page .tag.purple{background:#f5efff;color:#722ed1}
+        .zx-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s;font-size:13px;color:var(--text);text-decoration:none}
+        .zx-page .btn:hover{border-color:var(--primary);color:var(--primary)}
+        .zx-page .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+        .zx-page .btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff}
+        .zx-page .row-gap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+        .zx-page .notice-bar{display:block;padding:10px 12px;border-radius:8px;font-size:12.5px;margin-bottom:12px;line-height:1.6}
+        .zx-page .notice-bar.info{background:#eef5ff;color:#1d4ed8}
+        .zx-page .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .zx-page .mode-card{border:1px solid var(--border);border-radius:10px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:10px}
+        .zx-page .mode-card:hover{border-color:#bcd6ff;box-shadow:0 4px 14px rgba(22,119,255,.08)}
+        .zx-page .mode-card .mc-top{display:flex;align-items:center;gap:10px}
+        .zx-page .mode-card .mc-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+        .zx-page .mode-card .mc-icon.guide{background:linear-gradient(135deg,#1677ff,#4f46e5)}
+        .zx-page .mode-card .mc-icon.sql{background:linear-gradient(135deg,#0f8a52,#0ea5e9)}
+        .zx-page .mode-card .mc-title{font-weight:600;font-size:15px}
+        .zx-page .mode-card .mc-sub{font-size:11.5px;color:var(--muted)}
+        .zx-page .mode-card .mc-desc{font-size:12.5px;color:var(--sub);line-height:1.6}
+        .zx-page .mode-card .mc-list{font-size:12px;color:var(--sub);line-height:1.9;margin:0;padding-left:18px;list-style:disc}
+        .zx-page .mode-card .mc-foot{margin-top:auto;display:flex;justify-content:flex-end}
+        @media (max-width:1100px){.zx-page .mode-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <!-- 返回栏 -->
+            <div class="px-6 py-3 bg-white border-b border-gray-100 flex items-center justify-between shrink-0">
+                <a href="online_dev_list.html?nav=sandbox-online-dev" class="text-[#1c7ffd] hover:opacity-80 transition-colors flex items-center gap-1 font-medium text-[15px]">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> 返回列表
+                </a>
+                <div class="flex items-center gap-3">
+                    <label class="text-[#606266] text-[13px] whitespace-nowrap">任务名称：</label>
+                    <div class="relative">
+                        <select id="taskSelect" class="h-8 pl-3 pr-8 border border-gray-300 rounded text-[13px] bg-white appearance-none cursor-pointer focus:outline-none focus:border-[#1c7ffd] min-w-[240px]">
+                            <option value="CJ20261112001" data-name="客户域数据服务化" data-count="6">客户域数据服务化</option>
+                            <option value="CJ20261115002" data-name="营销域流量服务化" data-count="3">营销域流量服务化</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心内容容器 -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="zx-page">
+                    <div class="page-head">
+                        <div>
+                            <h2>接口开发 · 选择开发方式</h2>
+                            <div class="sub" id="taskSub">所属任务 客户域数据服务化 · CJ20261112001；两种方式都在任务加工资源的授权范围内取数</div>
+                        </div>
+                        <div class="head-tags">
+                            <span class="tag blue" id="taskTag">任务 CJ20261112001</span>
+                            <span class="tag purple" id="resTag">加工资源 6 张</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white p-5">
+                        <div class="text-[13px]" style="color:var(--sub)">请选择开发方式后进入开发：向导模式（选表建接口）或 SQL 模式（写 SQL 建接口）。</div>
+                        <button class="btn primary" onclick="openModeModal()">选择开发方式</button>
+                    </div>
+
+                    <div class="notice-bar info" style="margin-top:12px">开发方式只决定接口怎么创建；审批、版本与网关执行的规则两种方式完全一致。</div>
+
+                    <div class="row-gap" style="margin-top:14px">
+                        <a href="online_dev_list.html?nav=sandbox-online-dev" class="btn">返回开发任务</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 选择开发方式弹窗 -->
+    <div id="modeModalOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-[60] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[880px] max-w-[calc(100vw-32px)] max-h-[86vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                <span class="text-[16px] font-bold text-[#303133]">选择开发方式</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-[#1c7ffd] text-lg" onclick="closeModeModal()"></i>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <div class="zx-page">
+                    <div class="mode-grid">
+                        <div class="mode-card">
+                            <div class="mc-top">
+                                <div class="mc-icon guide">向导</div>
+                                <div>
+                                    <div class="mc-title">向导模式</div>
+                                    <div class="mc-sub">选表建接口 · 不写 SQL</div>
+                                </div>
+                            </div>
+                            <div class="mc-desc">从任务加工资源里选表、勾字段、配条件和排序，平台按所选表与字段生成 SELECT。适合标准化明细查询。</div>
+                            <ul class="mc-list">
+                                <li>输出列严格来自任务授权列，范围不会被扩大</li>
+                                <li>支持同源多表关联（≤3 张），不做聚合与子查询</li>
+                                <li>字段、条件、排序、分页全部可视化配置</li>
+                            </ul>
+                            <div class="mc-foot">
+                                <a id="linkWizard" href="online_dev_workbench.html?mode=wizard&taskCode=CJ20261112001" class="btn primary">进入向导模式</a>
+                            </div>
+                        </div>
+                        <div class="mode-card">
+                            <div class="mc-top">
+                                <div class="mc-icon sql">SQL</div>
+                                <div>
+                                    <div class="mc-title">SQL 模式</div>
+                                    <div class="mc-sub">写 SQL 建接口 · 需要会写 SELECT</div>
+                                </div>
+                            </div>
+                            <div class="mc-desc">手写单条 SELECT，参数写成 #{参数名} 命名占位符；* 会按任务授权字段展开为显式列；平台统一做授权与写操作校验。</div>
+                            <ul class="mc-list">
+                                <li>支持 JOIN、聚合、子查询与复杂表达式</li>
+                                <li>引用表必须在任务加工资源内，跨源与写操作直接拒绝</li>
+                                <li>分页由平台追加，SQL 中禁止手写 LIMIT / OFFSET</li>
+                            </ul>
+                            <div class="mc-foot">
+                                <a id="linkSql" href="online_dev_workbench.html?mode=sql&taskCode=CJ20261112001" class="btn primary">进入 SQL 模式</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3 shrink-0">
+                <button class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm bg-white" onclick="closeModeModal()">取 消</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModeModal() {
+            document.getElementById('modeModalOverlay').classList.remove('hidden');
+        }
+
+        function closeModeModal() {
+            document.getElementById('modeModalOverlay').classList.add('hidden');
+        }
+
+        (function () {
+            var taskSelect = document.getElementById('taskSelect');
+            if (!taskSelect) return;
+
+            function applyTask() {
+                var opt = taskSelect.options[taskSelect.selectedIndex];
+                var code = opt.value;
+                var name = opt.getAttribute('data-name');
+                var count = opt.getAttribute('data-count');
+                document.getElementById('taskSub').textContent = '所属任务 ' + name + ' · ' + code + '；两种方式都在任务加工资源的授权范围内取数';
+                document.getElementById('taskTag').textContent = '任务 ' + code;
+                document.getElementById('resTag').textContent = '加工资源 ' + count + ' 张';
+                document.getElementById('linkWizard').href = 'online_dev_workbench.html?mode=wizard&taskCode=' + code;
+                document.getElementById('linkSql').href = 'online_dev_workbench.html?mode=sql&taskCode=' + code;
+            }
+
+            var taskCode = new URLSearchParams(window.location.search).get('taskCode');
+            if (taskCode && taskSelect.querySelector('option[value="' + taskCode + '"]')) {
+                taskSelect.value = taskCode;
+            }
+            taskSelect.addEventListener('change', applyTask);
+            applyTask();
+
+            /* 进入页面自动弹出开发方式选择弹窗，点击遮罩关闭 */
+            openModeModal();
+            document.getElementById('modeModalOverlay').addEventListener('click', function (e) {
+                if (e.target === e.currentTarget) closeModeModal();
+            });
+        })();
+    </script>
+</body>
+</html>

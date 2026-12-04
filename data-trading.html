@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="汶上区域基础设施门户数据交易">
+  <title>数据交易 - 铜陵授权运营平台</title>
+  <link rel="stylesheet" href="data-pages.css?v=20261022logo30">
+  <link rel="stylesheet" href="portal-header.css?v=20261206">
+  <style>
+    .trade-page .catalog-hero{height:260px;background:#f5f8fc url('banner_sjjy.png') center/cover no-repeat}
+    .trade-page .catalog-hero .catalog-grid,.trade-page .catalog-hero:after{display:none}
+    .trade-page .catalog-hero>.hero-copy{padding-top:44px}
+    .trade-page .catalog-hero>.hero-copy h1{font-size:36px;margin:12px 0 10px}
+    .trade-page .catalog-main{margin-top:0;padding-top:24px}
+    .trade-page .trade-results{padding:0}
+    .trade-page .trade-toolbar{height:70px;padding:0 26px;gap:16px}
+    .trade-page .trade-toolbar .result-count{margin-left:auto}
+    .trade-table-wrap{padding:0 26px}
+    .trade-table{width:100%;border-collapse:collapse;font-size:13px}
+    .trade-table th{background:#f6f9fd;color:#5a6b80;font-weight:600;text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+    .trade-table td{padding:15px 14px;border-bottom:1px solid #eef2f7;color:#3c5069;vertical-align:middle}
+    .trade-table tbody tr:hover{background:#f8fbff}
+    .trade-name{display:block;color:#1c3a5f;font-weight:600;font-size:14px;line-height:1.5}
+    .trade-no{color:#3c5069;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+    .trade-page .pagination{margin:20px 0 26px}
+    .trade-page .empty{padding:44px 0;text-align:center;color:#8a99ab;font-size:13px}
+    @media(max-width:760px){
+      .trade-page .trade-toolbar{height:auto;flex-wrap:wrap;padding:14px 16px;gap:10px}
+      .trade-table-wrap{padding:0 16px}
+      .trade-table thead{display:none}
+      .trade-table,.trade-table tbody,.trade-table tr,.trade-table td{display:block;width:100%}
+      .trade-table tr{padding:14px 0;border-bottom:1px solid #eef2f7}
+      .trade-table td{border:0;padding:4px 0;display:flex;gap:12px;font-size:13px}
+      .trade-table td:first-child{display:none}
+      .trade-table td:before{content:attr(data-label);flex:0 0 76px;color:#8a99ab;font-size:12px;line-height:1.7}
+      .trade-table tbody tr:hover{background:transparent}
+    }
+  </style>
+</head>
+<body class="trade-page">
+  <header class="header"><div class="wrap header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="logo.png" alt="铜陵授权运营平台" width="30" height="30"><span><strong>铜陵授权运营平台</strong><small>TONGLING AUTHORIZED OPERATION PLATFORM</small></span></a><nav class="nav" id="mainNav" aria-label="主导航"><a class="nav-item" href="index.html">首页</a><span class="nav-item">场景专区</span><a class="nav-item" href="data-resources.html">数据资源</a><a class="nav-item" href="data-products.html">数据产品</a><a class="nav-item" href="supply-demand.html">需求大厅</a><a class="nav-item" href="news.html">政策资讯</a><a class="nav-item active" href="data-trading.html">数据交易</a><span class="nav-item">合伙人入驻</span></nav><div class="header-actions"><button class="menu-btn" id="menuBtn" aria-label="展开导航" aria-expanded="false">☰</button></div></div></header>
+  <main>
+    <section class="catalog-hero"><div class="catalog-grid"></div><div class="wrap hero-copy"><small>DATA TRANSACTION</small><h1>数据交易</h1><p>展示已签约数据产品交易信息，敏感字段按规则脱敏</p></div></section>
+    <div class="catalog-main"><div class="wrap">
+      <section class="filter-panel" aria-label="交易筛选">
+        <div class="filters">
+          <div class="filter-row"><div class="filter-label">应用领域：</div><div class="filter-options" data-filter-group="domain"><button class="filter-chip selected" data-value="all">全部</button><button class="filter-chip" data-value="城市治理">城市治理</button><button class="filter-chip" data-value="现代农业">现代农业</button><button class="filter-chip" data-value="交通运输">交通运输</button><button class="filter-chip" data-value="金融服务">金融服务</button><button class="filter-chip" data-value="医疗健康">医疗健康</button><button class="filter-chip" data-value="商贸流通">商贸流通</button><button class="filter-chip" data-value="文化旅游">文化旅游</button></div></div>
+          <div class="filter-row"><div class="filter-label">交付形式：</div><div class="filter-options" data-filter-group="form"><button class="filter-chip selected" data-value="all">全部</button><button class="filter-chip" data-value="数据接口">数据接口</button><button class="filter-chip" data-value="数据集">数据集</button><button class="filter-chip" data-value="数据报告">数据报告</button></div></div>
+        </div>
+      </section>
+      <section class="results-panel trade-results">
+        <div class="results-toolbar trade-toolbar"><span>已签约交易</span><span class="result-count">共 <b id="tradeCount">10</b> 笔</span></div>
+        <div class="trade-table-wrap">
+          <table class="trade-table">
+            <thead><tr><th>序号</th><th>订单编号</th><th>产品名称</th><th>数据需方</th><th>应用领域</th><th>交付形式</th><th>签署日期</th></tr></thead>
+            <tbody id="tradeBody"></tbody>
+          </table>
+          <div class="empty" id="tradeEmpty" hidden>暂未找到符合条件的交易信息，请调整筛选条件。</div>
+        </div>
+        <div class="pagination" id="tradePagination" aria-label="交易信息分页"></div>
+      </section>
+    </div></div>
+  </main>
+  <footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><strong>汶上区域基础设施门户</strong><span>WENSHANG REGIONAL INFRASTRUCTURE PORTAL</span></div><div class="footer-links"><a href="data-resources.html">数据资源</a><a href="data-products.html">数据产品</a><a href="supply-demand.html">需求大厅</a><a href="news.html">政策资讯</a><a href="data-trading.html">数据交易</a></div></div><div class="copyright"><span>主办单位：待确认</span><span>© 2026 汶上区域基础设施门户</span></div></div></footer>
+  <script>
+    const trades=[
+      {no:'TL-JY-20261009-001',product:'智慧园林资源空间分析产品',buyer:'汶上县园林绿化服务中心',domain:'城市治理',form:'数据集',date:'2026-10-09'},
+      {no:'TL-JY-20261008-002',product:'环卫收运运行监管API',buyer:'汶上县环境卫生管理中心',domain:'城市治理',form:'数据接口',date:'2026-10-08'},
+      {no:'TL-JY-20261006-003',product:'停充一体化运营分析报告',buyer:'汶上智慧停车运营有限公司',domain:'交通运输',form:'数据报告',date:'2026-10-06'},
+      {no:'TL-JY-20260928-004',product:'现代农业墒情与农情数据集',buyer:'汶上县农业技术推广中心',domain:'现代农业',form:'数据集',date:'2026-09-28'},
+      {no:'TL-JY-20260921-005',product:'区域商圈客流洞察API',buyer:'汶上智慧物流有限公司',domain:'商贸流通',form:'数据接口',date:'2026-09-21'},
+      {no:'TL-JY-20260915-006',product:'医疗服务资源配置分析报告',buyer:'汶上县卫生健康服务中心',domain:'医疗健康',form:'数据报告',date:'2026-09-15'},
+      {no:'TL-JY-20260910-007',product:'企业公共信用核验接口',buyer:'汶上县普惠金融服务中心',domain:'金融服务',form:'数据接口',date:'2026-09-10'},
+      {no:'TL-JY-20260828-008',product:'重点景区客流分析数据集',buyer:'汶上县文化旅游发展中心',domain:'文化旅游',form:'数据集',date:'2026-08-28'},
+      {no:'TL-JY-20260818-009',product:'城市运行数据分析产品',buyer:'汶上县城市运行管理中心',domain:'城市治理',form:'数据报告',date:'2026-08-18'},
+      {no:'TL-JY-20260806-010',product:'企业用水统计查询接口',buyer:'汶上县企业服务中心',domain:'城市治理',form:'数据接口',date:'2026-08-06'}
+    ];
+    const tradeBody=document.getElementById('tradeBody'),tradeCount=document.getElementById('tradeCount'),tradeEmpty=document.getElementById('tradeEmpty'),tradePagination=document.getElementById('tradePagination');
+    const state={domain:'all',form:'all',page:1};
+    const pageSize=6;
+    const maskBuyer=name=>name.length>5?name.slice(0,3)+'****'+name.slice(-2):name.slice(0,1)+'****';
+    const maskNo=no=>no.slice(0,6)+'****'+no.slice(-4);
+    function renderPagination(total){
+      tradePagination.innerHTML='';
+      const pages=Math.ceil(total/pageSize);
+      if(pages<=1)return;
+      const add=(label,page,disabled,selected,aria)=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.disabled=disabled;if(selected)button.className='selected';if(aria)button.setAttribute('aria-label',aria);button.addEventListener('click',()=>{state.page=page;render();});tradePagination.append(button);};
+      add('‹',state.page-1,state.page===1,false,'上一页');
+      for(let i=1;i<=pages;i++)add(String(i),i,false,state.page===i);
+      add('›',state.page+1,state.page===pages,false,'下一页');
+    }
+    function render(){
+      const list=trades.filter(item=>(state.domain==='all'||item.domain===state.domain)&&(state.form==='all'||item.form===state.form));
+      const pages=Math.max(1,Math.ceil(list.length/pageSize));
+      if(state.page>pages)state.page=pages;
+      const visible=list.slice((state.page-1)*pageSize,state.page*pageSize);
+      tradeBody.innerHTML=visible.map((item,index)=>'<tr><td data-label="序号">'+((state.page-1)*pageSize+index+1)+'</td><td data-label="订单编号"><span class="trade-no">'+maskNo(item.no)+'</span></td><td data-label="产品名称"><span class="trade-name">'+item.product+'</span></td><td data-label="数据需方">'+maskBuyer(item.buyer)+'</td><td data-label="应用领域">'+item.domain+'</td><td data-label="交付形式">'+item.form+'</td><td data-label="签署日期">'+item.date+'</td></tr>').join('');
+      tradeCount.textContent=list.length;
+      tradeEmpty.hidden=list.length>0;
+      renderPagination(list.length);
+    }
+    document.querySelectorAll('[data-filter-group]').forEach(group=>group.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));button.classList.add('selected');state[group.dataset.filterGroup]=button.dataset.value;state.page=1;render();})));
+    const menuButton=document.getElementById('menuBtn'),mainNav=document.getElementById('mainNav');
+    menuButton.addEventListener('click',()=>{const opened=mainNav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(opened));});
+    render();
+  </script>
+  <script src="portal-header.js?v=20261206"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 在线开发审核</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .nowrap { white-space: nowrap; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <!-- 面包屑 -->
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>审批中心</span>
+                <span class="mx-2">/</span>
+                <span>待处理</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">在线开发审核</span>
+            </div>
+
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                <!-- 标签页 -->
+                <div class="flex border-b border-gray-200 bg-white px-6 pt-2 rounded-t-lg">
+                    <div id="tab-pending" class="pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer text-[14px]" onclick="switchTab('pending')">待审核</div>
+                    <div id="tab-approved" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchTab('approved')">已审核</div>
+                </div>
+
+                <!-- 搜索区 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
+                    <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">接口名称：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">所属任务：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div id="searchConditionAppNo" class="hidden flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">申请单号：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div id="searchBtnGroup" class="flex justify-end gap-3">
+                            <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right"></i> 重置
+                            </button>
+                            <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-magnifying-glass"></i> 查询
+                            </button>
+                            <button id="searchToggleBtn" onclick="toggleSearchCondition()" class="text-[#1c7ffd] text-[13px] flex items-center gap-1 hover:opacity-80 transition-opacity">
+                                展开 <i class="fa-solid fa-angle-down text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 待审核列表 -->
+                <div id="list-pending" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6">
+                    <div class="flex justify-between items-center mb-4 shrink-0">
+                        <h3 class="font-bold text-[#303133]">在线开发待审核列表</h3>
+                        <div class="flex gap-3 text-gray-400">
+                            <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                            <i class="fa-solid fa-gear cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4 nowrap">接口名称</th>
+                                    <th class="py-3 px-4 nowrap">所属任务</th>
+                                    <th class="py-3 px-4 nowrap">任务ID</th>
+                                    <th class="py-3 px-4 nowrap">是否公开</th>
+                                    <th class="py-3 px-4 nowrap">所属部门</th>
+                                    <th class="py-3 px-4 nowrap">提交时间 <i class="fa-solid fa-sort text-gray-300 ml-1"></i></th>
+                                    <th class="py-3 px-4 w-24 nowrap">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">1</td>
+                                    <td class="py-3 px-4">公积金开户信息查询接口</td>
+                                    <td class="py-3 px-4">客户域数据服务化</td>
+                                    <td class="py-3 px-4">CJ20261112001</td>
+                                    <td class="py-3 px-4">是</td>
+                                    <td class="py-3 px-4">数据资源部</td>
+                                    <td class="py-3 px-4">2026-11-12 10:30</td>
+                                    <td class="py-3 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(false); return false;">审核</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">2</td>
+                                    <td class="py-3 px-4">营销流量统计查询接口</td>
+                                    <td class="py-3 px-4">营销域流量服务化</td>
+                                    <td class="py-3 px-4">CJ20261115002</td>
+                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4">市场运营部</td>
+                                    <td class="py-3 px-4">2026-11-15 09:40</td>
+                                    <td class="py-3 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(false); return false;">审核</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">3</td>
+                                    <td class="py-3 px-4">客户标签查询接口（SQL）</td>
+                                    <td class="py-3 px-4">客户域数据服务化</td>
+                                    <td class="py-3 px-4">CJ20261112001</td>
+                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4">数据资源部</td>
+                                    <td class="py-3 px-4">2026-11-16 14:05</td>
+                                    <td class="py-3 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(false); return false;">审核</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 3 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 已审核列表 -->
+                <div id="list-approved" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6 hidden">
+                    <div class="flex justify-between items-center mb-4 shrink-0">
+                        <h3 class="font-bold text-[#303133]">在线开发已审核列表</h3>
+                        <div class="flex gap-3 text-gray-400">
+                            <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                            <i class="fa-solid fa-gear cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4 nowrap">接口名称</th>
+                                    <th class="py-3 px-4 nowrap">所属任务</th>
+                                    <th class="py-3 px-4 nowrap">任务ID</th>
+                                    <th class="py-3 px-4 nowrap">是否公开</th>
+                                    <th class="py-3 px-4 nowrap">所属部门</th>
+                                    <th class="py-3 px-4 nowrap">审核时间 <i class="fa-solid fa-sort text-gray-300 ml-1"></i></th>
+                                    <th class="py-3 px-4 nowrap relative">
+                                        <div class="flex items-center gap-1">
+                                            <span>审批结果</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer" onclick="toggleColumnFilter('auditResultFilter', event)"></i>
+                                        </div>
+                                        <div id="auditResultFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[160px]">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 已通过</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 已退回</label>
+                                            </div>
+                                            <div class="flex justify-end gap-2">
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('auditResultFilter')">确定</button>
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('auditResultFilter')">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-4 w-24 nowrap">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">1</td>
+                                    <td class="py-3 px-4">企业基础信息查询接口</td>
+                                    <td class="py-3 px-4">客户域数据服务化</td>
+                                    <td class="py-3 px-4">CJ20261112001</td>
+                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4">数据资源部</td>
+                                    <td class="py-3 px-4">2026-11-06 09:20</td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle text-[8px] text-green-500"></i>
+                                            <span class="text-green-500">已通过</span>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(true); return false;">查看</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">2</td>
+                                    <td class="py-3 px-4">订单明细查询接口</td>
+                                    <td class="py-3 px-4">客户域数据服务化</td>
+                                    <td class="py-3 px-4">CJ20261112001</td>
+                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4">数据资源部</td>
+                                    <td class="py-3 px-4">2026-11-09 16:45</td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle text-[8px] text-red-500"></i>
+                                            <span class="text-red-500">已退回</span>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(true); return false;">查看</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 2 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 审核抽屉遮罩 -->
+    <div id="auditOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-[60] hidden" onclick="closeAuditDrawer()"></div>
+
+    <!-- 审核抽屉 -->
+    <div id="auditDrawer" class="fixed top-0 right-0 h-full w-[840px] max-w-[100vw] bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="h-14 border-b border-gray-100 flex items-center justify-between px-6 shrink-0">
+            <span class="font-medium text-[#303133]">接口审核详情</span>
+            <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-[#1c7ffd] text-lg" onclick="closeAuditDrawer()"></i>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 bg-[#f5f7fa] space-y-4">
+            <div class="bg-blue-50 border border-blue-100 text-[#1d4ed8] rounded-md px-3 py-2 text-[12.5px] leading-6">
+                审批通过后该版本发布、旧版本下线、接口立即可用；拒绝必须填写意见。审批只看这个版本的契约，后续调用不再逐次审批。
+            </div>
+
+            <!-- 基本信息 -->
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+                <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-4 leading-none">基本信息</h3>
+                <div class="grid grid-cols-2 gap-y-3.5 text-[13px]">
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">申请单号</span><span class="text-[#303133]">AP20261112001</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">接口名称</span><span class="text-[#303133]">公积金开户信息查询接口</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">接口编码</span><span class="text-[#303133]">api_CJ20261112001_001</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">审批版本</span><span class="inline-flex items-center justify-center h-5 px-2 bg-purple-50 text-purple-600 rounded-sm text-[12px] border border-purple-200">v1.0.0</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">创建者</span><span class="text-[#303133]">张伟</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">所属部门</span><span class="text-[#303133]">数据资源部</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">来源表</span><span class="text-[#303133]">crm.customer</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">数据源地址</span><span class="text-[#303133]">crm_mysql / MYSQL · 10.20.30.11:3306</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">归属部门</span><span class="text-[#303133]">数据资源部</span></div>
+                    <div class="flex"><span class="text-[#909399] w-28 text-right pr-4 shrink-0">所属任务</span><span class="text-[#303133]">客户域数据服务化 · CJ20261112001</span></div>
+                </div>
+            </div>
+
+            <!-- 平台生成的 SQL -->
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+                <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-4 leading-none">平台生成的 SQL</h3>
+                <pre class="bg-[#f8f8f9] border border-gray-200 rounded-lg p-4 text-[12.5px] leading-6 text-[#606266] overflow-x-auto whitespace-pre-wrap">SELECT user_id, user_name, mobile, city, member_level, create_time
+FROM crm.customer
+WHERE city = #{city}
+  AND member_level = #{member_level}
+ORDER BY create_time DESC</pre>
+                <div class="mt-3 flex items-center gap-3">
+                    <button onclick="runAuditTest()" class="px-4 h-8 bg-[#1c7ffd] text-white rounded text-[13px] hover:bg-blue-600 transition-colors">执行 SQL 测试</button>
+                    <span class="text-[12px] text-[#909399]">可修改测试值后执行；结果为测试区样例，仅供审批参考。</span>
+                </div>
+                <div id="auditTestResult" class="mt-3"></div>
+            </div>
+
+            <!-- 查询条件 -->
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+                <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-4 leading-none">查询条件</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[13px] text-[#606266]">
+                        <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                            <tr>
+                                <th class="py-2.5 px-3">参数名</th>
+                                <th class="py-2.5 px-3">字段</th>
+                                <th class="py-2.5 px-3">操作符</th>
+                                <th class="py-2.5 px-3">类型</th>
+                                <th class="py-2.5 px-3">必填</th>
+                                <th class="py-2.5 px-3">示例值</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">city</td><td class="py-2.5 px-3">city</td><td class="py-2.5 px-3">=</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">是</td><td class="py-2.5 px-3">济南</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">member_level</td><td class="py-2.5 px-3">member_level</td><td class="py-2.5 px-3">=</td><td class="py-2.5 px-3">整数</td><td class="py-2.5 px-3">否</td><td class="py-2.5 px-3">3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 输出字段 -->
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+                <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-4 leading-none">输出字段</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[13px] text-[#606266]">
+                        <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                            <tr>
+                                <th class="py-2.5 px-3">字段</th>
+                                <th class="py-2.5 px-3">类型</th>
+                                <th class="py-2.5 px-3">中文名</th>
+                                <th class="py-2.5 px-3">JSON 形态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">user_id</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">用户ID</td><td class="py-2.5 px-3">string</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">user_name</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">用户名</td><td class="py-2.5 px-3">string</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">mobile</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">手机号</td><td class="py-2.5 px-3">string</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">city</td><td class="py-2.5 px-3">字符串</td><td class="py-2.5 px-3">城市</td><td class="py-2.5 px-3">string</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">member_level</td><td class="py-2.5 px-3">整数</td><td class="py-2.5 px-3">会员等级</td><td class="py-2.5 px-3">integer</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">create_time</td><td class="py-2.5 px-3">时间</td><td class="py-2.5 px-3">创建时间</td><td class="py-2.5 px-3">string(yyyy-MM-dd HH:mm:ss)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 测试区样例 -->
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+                <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-4 leading-none">测试区样例</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[13px] text-[#606266]">
+                        <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                            <tr>
+                                <th class="py-2.5 px-3">user_id</th>
+                                <th class="py-2.5 px-3">user_name</th>
+                                <th class="py-2.5 px-3">mobile</th>
+                                <th class="py-2.5 px-3">city</th>
+                                <th class="py-2.5 px-3">member_level</th>
+                                <th class="py-2.5 px-3">create_time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">U100231</td><td class="py-2.5 px-3">张*</td><td class="py-2.5 px-3">138****0001</td><td class="py-2.5 px-3">济南</td><td class="py-2.5 px-3">3</td><td class="py-2.5 px-3">2026-05-12 09:30:00</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">U100232</td><td class="py-2.5 px-3">李*</td><td class="py-2.5 px-3">139****0002</td><td class="py-2.5 px-3">济南</td><td class="py-2.5 px-3">3</td><td class="py-2.5 px-3">2026-05-13 14:12:00</td></tr>
+                            <tr class="border-b border-gray-100"><td class="py-2.5 px-3">U100233</td><td class="py-2.5 px-3">王*</td><td class="py-2.5 px-3">137****0003</td><td class="py-2.5 px-3">济南</td><td class="py-2.5 px-3">3</td><td class="py-2.5 px-3">2026-05-14 10:05:00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3 shrink-0 bg-white">
+            <button onclick="closeAuditDrawer()" class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm bg-white">关 闭</button>
+            <button id="auditRejectBtn" onclick="confirmAuditReject()" class="px-5 h-8 border border-[#1c7ffd] rounded text-[#1c7ffd] hover:bg-blue-50 transition-colors text-sm bg-white">拒 绝</button>
+            <button id="auditPassBtn" onclick="confirmAuditPass()" class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm">通过并发布</button>
+        </div>
+    </div>
+
+    <!-- 操作确认弹窗 -->
+    <div id="auditConfirmModal" class="fixed inset-0 bg-black bg-opacity-30 z-[80] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[420px] overflow-hidden">
+            <div class="px-6 py-5 flex items-center gap-3 border-b border-gray-100">
+                <i class="fa-solid fa-circle-question text-orange-500 text-2xl"></i>
+                <span id="auditConfirmMessage" class="text-[#303133] text-[15px]"></span>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white">
+                <button class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm" onclick="closeAuditConfirm()">取 消</button>
+                <button class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm" id="auditConfirmOkBtn">确 定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 操作提示弹窗 -->
+    <div id="auditAlertModal" class="fixed inset-0 bg-black bg-opacity-30 z-[80] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[400px] overflow-hidden">
+            <div class="px-6 py-5 flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-green-500 text-2xl"></i>
+                <span id="auditAlertMessage" class="text-[#303133] text-[15px]"></span>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white border-t border-gray-100">
+                <button class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm" onclick="closeAuditAlert()">确 定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAuditDrawer(readonly) {
+            document.getElementById('auditOverlay').classList.remove('hidden');
+            var drawer = document.getElementById('auditDrawer');
+            setTimeout(function () { drawer.classList.remove('translate-x-full'); }, 10);
+            var isReadonly = readonly === true;
+            document.getElementById('auditRejectBtn').classList.toggle('hidden', isReadonly);
+            document.getElementById('auditPassBtn').classList.toggle('hidden', isReadonly);
+            document.getElementById('auditTestResult').innerHTML = '';
+        }
+
+        function closeAuditDrawer() {
+            var drawer = document.getElementById('auditDrawer');
+            drawer.classList.add('translate-x-full');
+            setTimeout(function () {
+                document.getElementById('auditOverlay').classList.add('hidden');
+            }, 300);
+        }
+
+        function runAuditTest() {
+            var area = document.getElementById('auditTestResult');
+            area.innerHTML = '<div class="text-[12.5px] text-[#909399]">执行中，正在按测试值查询…</div>';
+            setTimeout(function () {
+                area.innerHTML = '<div class="bg-green-50 border border-green-200 text-green-600 rounded-md px-3 py-2 text-[12.5px]">测试通过：耗时 128 ms，返回 3 行（测试区样例，非真实执行）</div>';
+            }, 600);
+        }
+
+        function confirmAuditPass() {
+            showAuditConfirm('确定通过并发布该接口版本吗？通过后该版本发布、旧版本下线。', function () {
+                closeAuditDrawer();
+                showAuditAlert('审批通过，v1.0.0 已发布，旧版本已下线');
+            });
+        }
+
+        function confirmAuditReject() {
+            showAuditConfirm('确定拒绝该接口版本吗？拒绝后需填写意见并通知创建者。', function () {
+                closeAuditDrawer();
+                showAuditAlert('已拒绝，创建者将收到通知');
+            });
+        }
+
+        function showAuditConfirm(message, onOk) {
+            document.getElementById('auditConfirmMessage').textContent = message;
+            document.getElementById('auditConfirmOkBtn').onclick = function () {
+                closeAuditConfirm();
+                if (onOk) onOk();
+            };
+            document.getElementById('auditConfirmModal').classList.remove('hidden');
+        }
+
+        function closeAuditConfirm() {
+            document.getElementById('auditConfirmModal').classList.add('hidden');
+        }
+
+        function showAuditAlert(message) {
+            document.getElementById('auditAlertMessage').textContent = message;
+            document.getElementById('auditAlertModal').classList.remove('hidden');
+        }
+
+        function closeAuditAlert() {
+            document.getElementById('auditAlertModal').classList.add('hidden');
+        }
+
+        function switchTab(tabName) {
+            const tabPending = document.getElementById('tab-pending');
+            const tabApproved = document.getElementById('tab-approved');
+            const listPending = document.getElementById('list-pending');
+            const listApproved = document.getElementById('list-approved');
+            if (tabName === 'pending') {
+                tabPending.className = 'pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer text-[14px]';
+                tabApproved.className = 'pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]';
+                listPending.classList.remove('hidden');
+                listApproved.classList.add('hidden');
+            } else {
+                tabApproved.className = 'pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer text-[14px]';
+                tabPending.className = 'pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]';
+                listApproved.classList.remove('hidden');
+                listPending.classList.add('hidden');
+            }
+        }
+
+        function toggleSearchCondition() {
+            const extra = document.getElementById('searchConditionAppNo');
+            const btn = document.getElementById('searchToggleBtn');
+            const btnGroup = document.getElementById('searchBtnGroup');
+            const expanded = !extra.classList.contains('hidden');
+            if (expanded) {
+                extra.classList.add('hidden');
+                btnGroup.classList.remove('col-span-2');
+                btn.innerHTML = '展开 <i class="fa-solid fa-angle-down text-[10px]"></i>';
+            } else {
+                extra.classList.remove('hidden');
+                btnGroup.classList.add('col-span-2');
+                btn.innerHTML = '收起 <i class="fa-solid fa-angle-up text-[10px]"></i>';
+            }
+        }
+
+        function toggleColumnFilter(id, event) {
+            event.stopPropagation();
+            const el = document.getElementById(id);
+            document.querySelectorAll('[id$="Filter"]').forEach(f => {
+                if (f.id !== id) f.classList.add('hidden');
+            });
+            el.classList.toggle('hidden');
+        }
+        function closeColumnFilter(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

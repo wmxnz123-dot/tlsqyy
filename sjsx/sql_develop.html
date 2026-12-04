@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - SQL开发</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html?nav=my-messages'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-sm">
+                <span>数据沙箱</span>
+                <span class="mx-2">/</span>
+                <a href="scene_center.html?nav=sandbox-task" class="hover:text-[#1c7ffd] transition-colors">开发任务</a>
+                <span class="mx-2">/</span>
+                <span class="text-[#303133] font-medium">SQL开发</span>
+            </div>
+
+            <div class="flex-1 p-6 flex gap-5 overflow-hidden">
+                <div class="w-[300px] bg-white rounded-lg border border-gray-100 shadow-sm p-5 shrink-0 overflow-y-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-[16px] font-bold text-[#303133]">任务上下文</h3>
+                        <span class="px-2 py-0.5 rounded-full text-[12px] bg-blue-50 text-[#1c7ffd]">开发中</span>
+                    </div>
+                    <div class="flex flex-col gap-4 text-[13px]">
+                        <div class="bg-[#f8f9fb] rounded-lg p-4 border border-gray-100">
+                            <div class="text-[#909399] mb-2">任务名称</div>
+                            <div class="text-[#303133] font-medium">企业画像分析任务</div>
+                        </div>
+                        <div class="bg-[#f8f9fb] rounded-lg p-4 border border-gray-100">
+                            <div class="text-[#909399] mb-2">已申请数据</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 rounded bg-white border border-gray-200 text-[#606266]">企业基础信息库</span>
+                                <span class="px-2 py-1 rounded bg-white border border-gray-200 text-[#606266]">企业标签接口</span>
+                                <span class="px-2 py-1 rounded bg-white border border-gray-200 text-[#606266]">经营变更记录表</span>
+                            </div>
+                        </div>
+                        <div class="bg-[#f8f9fb] rounded-lg p-4 border border-gray-100">
+                            <div class="text-[#909399] mb-2">开发者账号</div>
+                            <div class="text-[#303133] font-medium">yiyun</div>
+                        </div>
+                        <div class="bg-[#f8f9fb] rounded-lg p-4 border border-gray-100">
+                            <div class="text-[#909399] mb-2">执行提示</div>
+                            <div class="text-[#606266] leading-6">优先使用任务内已授权的数据资源进行分析开发，提交前请先执行 SQL 校验。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+                    <div class="h-12 border-b border-gray-100 flex items-center justify-between px-5 shrink-0 bg-[#fbfcfe]">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#303133] font-medium">query_task_enterprise_profile.sql</span>
+                            <span class="text-[12px] text-[#909399]">最近保存：2026-07-09 16:20</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="px-4 py-1.5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm">格式化</button>
+                            <button class="px-4 py-1.5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm">保存草稿</button>
+                            <button class="px-4 py-1.5 bg-[#1c7ffd] text-white rounded hover:bg-blue-500 transition-colors text-sm">运行SQL</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-h-0 grid grid-cols-[1fr_380px]">
+                        <div class="bg-[#0f172a] text-[#e2e8f0] p-5 font-mono text-[13px] leading-7 overflow-auto">
+<pre>SELECT
+    a.enterprise_name,
+    a.credit_code,
+    b.industry_tag,
+    c.change_item,
+    c.change_date
+FROM enterprise_base_info a
+LEFT JOIN enterprise_tag_api b
+    ON a.credit_code = b.credit_code
+LEFT JOIN enterprise_change_history c
+    ON a.credit_code = c.credit_code
+WHERE a.enterprise_name LIKE '%亿云%'
+ORDER BY c.change_date DESC
+LIMIT 100;</pre>
+                        </div>
+
+                        <div class="border-l border-gray-100 flex flex-col min-h-0">
+                            <div class="px-5 py-4 border-b border-gray-100">
+                                <div class="flex items-center gap-5 text-[13px]">
+                                    <button class="text-[#1c7ffd] font-medium border-b-2 border-[#1c7ffd] pb-2">执行结果</button>
+                                    <button class="text-[#909399] pb-2">运行日志</button>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-h-0 overflow-auto p-5">
+                                <div class="bg-[#f8f9fb] border border-gray-100 rounded-lg overflow-hidden">
+                                    <table class="w-full text-left text-[13px] text-[#606266]">
+                                        <thead class="bg-white border-b border-gray-100 text-[#909399]">
+                                            <tr>
+                                                <th class="px-4 py-3">enterprise_name</th>
+                                                <th class="px-4 py-3">credit_code</th>
+                                                <th class="px-4 py-3">industry_tag</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b border-gray-100">
+                                                <td class="px-4 py-3">亿云信息</td>
+                                                <td class="px-4 py-3">91370100MA1234567X</td>
+                                                <td class="px-4 py-3">软件和信息技术服务业</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-3">亿云科技</td>
+                                                <td class="px-4 py-3">91370100MA7654321Y</td>
+                                                <td class="px-4 py-3">专精特新</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

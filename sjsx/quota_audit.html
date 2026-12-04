@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 配额分配审核</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>审批中心</span>
+                <span class="mx-2">/</span>
+                <span>待处理</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">配额分配审核</span>
+            </div>
+
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                <div class="bg-white rounded-t-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] px-6 pt-4 shrink-0">
+                    <div class="flex border-b border-gray-100">
+                        <div id="pendingTab" class="pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer transition-colors" onclick="switchTab('pending')">待审核</div>
+                        <div id="approvedTab" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors" onclick="switchTab('approved')">已审核</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
+                    <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">部门名称：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex items-center gap-3"></div>
+                         <div class="flex justify-end gap-3">
+                        <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-right"></i> 重置
+                        </button>
+                        <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass"></i> 查询
+                        </button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- 待审核列表 -->
+                <div id="pending-list" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-[#303133]">配额分配待审核列表</h3>
+                        <div class="flex gap-3 text-gray-400">
+                            <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                            <i class="fa-solid fa-gear cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-x-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4">部门名称</th>
+                                    <th class="py-3 px-4 cursor-pointer hover:text-[#1c7ffd] transition-colors">申请时间 <i class="fa-solid fa-sort"></i></th>
+                                    <th class="py-3 px-4 w-36">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">1</td>
+                                    <td class="py-4 px-4">数据要素事业部</td>
+                                    <td class="py-4 px-4">2026-07-17 10:30:15</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(); return false;">审核</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">2</td>
+                                    <td class="py-4 px-4">数据研发部</td>
+                                    <td class="py-4 px-4">2026-07-16 14:20:30</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openAuditDrawer(); return false;">审核</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 2 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 已审核列表 -->
+                <div id="approved-list" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6 hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-[#303133]">配额分配已审核列表</h3>
+                        <div class="flex gap-3 text-gray-400">
+                            <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                            <i class="fa-solid fa-gear cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-x-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4">部门名称</th>
+                                    <th class="py-3 px-4 text-center relative">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <span>审核结果</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer" onclick="toggleColumnFilter('auditResultFilter', event)"></i>
+                                        </div>
+                                        <div id="auditResultFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[160px]">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 已分配</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 已驳回</label>
+                                            </div>
+                                            <div class="flex justify-end gap-2">
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('auditResultFilter')">确定</button>
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('auditResultFilter')">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-4 cursor-pointer hover:text-[#1c7ffd] transition-colors">审核时间 <i class="fa-solid fa-sort"></i></th>
+                                    <th class="py-3 px-4 w-36">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">1</td>
+                                    <td class="py-4 px-4">市场运营部</td>
+                                    <td class="py-4 px-4 text-center">
+                                        <span class="inline-flex items-center justify-center h-5 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px]">已分配</span>
+                                    </td>
+                                    <td class="py-4 px-4">2026-07-15 09:15:00</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openViewDrawer(); return false;">查看</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">2</td>
+                                    <td class="py-4 px-4">平台架构部</td>
+                                    <td class="py-4 px-4 text-center">
+                                        <span class="inline-flex items-center justify-center h-5 px-2.5 bg-red-50 text-red-600 rounded-sm text-[12px]">已驳回</span>
+                                    </td>
+                                    <td class="py-4 px-4">2026-07-14 16:45:00</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="openViewDrawer(); return false;">查看</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 2 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 配额分配审核抽屉 -->
+    <div id="quotaAuditDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeAuditDrawer()"></div>
+        <div class="absolute right-0 top-0 h-full w-[680px] bg-white shadow-2xl flex flex-col">
+            <!-- 标题区域 -->
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="text-[16px] font-medium text-[#303133]">部门名称：数据要素事业部</span>
+                        <span class="inline-flex items-center justify-center h-5 px-2.5 bg-blue-50 text-[#1c7ffd] rounded-sm text-[12px]">待审核</span>
+                    </div>
+                    <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeAuditDrawer()"></i>
+                </div>
+                <div class="text-[#909399] text-[13px] mt-2">申请时间：2026-07-17 10:30:15</div>
+            </div>
+            
+            <!-- Tab切换 -->
+            <div class="px-6 pt-4 border-b border-gray-100">
+                <div class="flex">
+                    <div id="basicInfoTab" class="pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer transition-colors text-[14px]" onclick="switchDrawerTab('basic')">基本信息</div>
+                    <div id="resourceConfigTab" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchDrawerTab('resource')">资源配置情况</div>
+                    <div id="approvalRecordTab" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchDrawerTab('record')">审批记录</div>
+                </div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <!-- 基本信息Tab -->
+                <div id="basicInfoContent">
+                    <div class="space-y-6">
+                        <!-- 当前信息 -->
+                        <div>
+                            <h3 class="text-[15px] font-medium text-[#303133] mb-4">原信息</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU配额(核)：</label>
+                                    <span class="text-[#303133]">4</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存配额(Mb)：</label>
+                                    <span class="text-[#303133]">8192</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU使用(核)：</label>
+                                    <span class="text-[#303133]">2.5</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存使用(Mb)：</label>
+                                    <span class="text-[#303133]">4096</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 申请信息 -->
+                        <div>
+                            <h3 class="text-[15px] font-medium text-[#303133] mb-4">申请信息</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU配额（核）：</label>
+                                    <span class="text-[#303133]">2</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存配额（Mb）：</label>
+                                    <span class="text-[#303133]">2048</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="text-[#606266] block mb-2">申请原因：</label>
+                                    <div class="bg-gray-50 rounded p-4 text-[#606266] text-[13px]">
+                                        因业务发展需要，申请增加配额用于数据处理。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 资源配置情况Tab -->
+                <div id="resourceConfigContent" class="hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4">模型名称</th>
+                                    <th class="py-3 px-4">镜像名称</th>
+                                    <th class="py-3 px-4">模型所属方</th>
+                                    <th class="py-3 px-4 cursor-pointer hover:text-[#1c7ffd] transition-colors">cpu使用 <i class="fa-solid fa-sort"></i></th>
+                                    <th class="py-3 px-4 cursor-pointer hover:text-[#1c7ffd] transition-colors">内存使用 <i class="fa-solid fa-sort"></i></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="py-20 text-center text-gray-400">
+                                        <div class="flex flex-col items-center justify-center">
+                                            <i class="fa-regular fa-folder-open text-5xl mb-3 text-gray-300"></i>
+                                            <span class="text-[14px]">暂无数据</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 0 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50">0</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 审批记录Tab -->
+                <div id="approvalRecordContent" class="hidden">
+                </div>
+            </div>
+            
+            <!-- 底部按钮组 -->
+            <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200">
+                <button class="h-8 px-5 bg-red-500 text-white rounded hover:bg-red-600 transition-colors text-[13px]" onclick="showRejectModal()">驳回</button>
+                <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="showAssignModal()">分配</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分配弹窗 -->
+    <div id="assignModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeAssignModal()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] bg-white rounded-lg shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <span class="font-medium text-[#303133]">配额分配</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeAssignModal()"></i>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <label class="text-[#606266] whitespace-nowrap w-[120px] text-right">CPU配额（核）：</label>
+                        <input type="number" value="2" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="text-[#606266] whitespace-nowrap w-[120px] text-right">内存配额（Mb）：</label>
+                        <input type="number" value="2048" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="text-[#606266] whitespace-nowrap w-[120px] text-right">审核意见：</label>
+                        <textarea class="flex-1 h-24 px-3 py-2 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] resize-none" placeholder="请输入审核意见"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200">
+                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeAssignModal()">取消</button>
+                <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="submitAssign()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 已审核查看抽屉 -->
+    <div id="quotaViewDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeViewDrawer()"></div>
+        <div class="absolute right-0 top-0 h-full w-[680px] bg-white shadow-2xl flex flex-col">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="text-[16px] font-medium text-[#303133]">部门名称：市场运营部</span>
+                        <span class="inline-flex items-center justify-center h-5 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px]">已分配</span>
+                    </div>
+                    <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeViewDrawer()"></i>
+                </div>
+                <div class="text-[#909399] text-[13px] mt-2">审核时间：2026-07-15 09:15:00</div>
+            </div>
+            
+            <div class="px-6 pt-4 border-b border-gray-100">
+                <div class="flex">
+                    <div id="viewBasicInfoTab" class="pb-3 px-4 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer transition-colors text-[14px]" onclick="switchViewDrawerTab('basic')">基本信息</div>
+                    <div id="viewResourceConfigTab" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchViewDrawerTab('resource')">资源配置情况</div>
+                    <div id="viewApprovalRecordTab" class="pb-3 px-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors text-[14px]" onclick="switchViewDrawerTab('record')">审批记录</div>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-6">
+                <div id="viewBasicInfoContent">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-[15px] font-medium text-[#303133] mb-4">原信息</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU配额(核)：</label>
+                                    <span class="text-[#303133]">4</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存配额(Mb)：</label>
+                                    <span class="text-[#303133]">8192</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU使用(核)：</label>
+                                    <span class="text-[#303133]">2.5</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存使用(Mb)：</label>
+                                    <span class="text-[#303133]">4096</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-[15px] font-medium text-[#303133] mb-4">申请信息</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU配额（核）：</label>
+                                    <span class="text-[#303133]">2</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存配额（Mb）：</label>
+                                    <span class="text-[#303133]">2048</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="text-[#606266] block mb-2">申请原因：</label>
+                                    <div class="bg-gray-50 rounded p-4 text-[#606266] text-[13px]">
+                                        申请配额用于市场数据分析。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-[15px] font-medium text-[#303133] mb-4">分配信息</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">CPU配额（核）：</label>
+                                    <span class="text-[#303133]">2</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-[#606266] whitespace-nowrap w-[120px]">内存配额（Mb）：</label>
+                                    <span class="text-[#303133]">2048</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="text-[#606266] block mb-2">审核意见：</label>
+                                    <div class="bg-gray-50 rounded p-4 text-[#606266] text-[13px]">
+                                        同意分配。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="viewResourceConfigContent" class="hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4">模型名称</th>
+                                    <th class="py-3 px-4">镜像名称</th>
+                                    <th class="py-3 px-4">模型所属方</th>
+                                    <th class="py-3 px-4 cursor-pointer hover:text-[#1c7ffd] transition-colors">cpu使用 <i class="fa-solid fa-sort"></i></th>
+                                    <th class="py-3 px-4 cursor-pointer hover:text-[#1c7ffd] transition-colors">内存使用 <i class="fa-solid fa-sort"></i></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="py-20 text-center text-gray-400">
+                                        <div class="flex flex-col items-center justify-center">
+                                            <i class="fa-regular fa-folder-open text-5xl mb-3 text-gray-300"></i>
+                                            <span class="text-[14px]">暂无数据</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 0 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50">0</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="viewApprovalRecordContent" class="hidden">
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- 驳回弹窗 -->
+    <div id="rejectModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeRejectModal()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] bg-white rounded-lg shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <span class="font-medium text-[#303133]">驳回原因</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeRejectModal()"></i>
+            </div>
+            <div class="p-6">
+                <div class="flex items-start gap-3">
+                    <label class="text-[#606266] whitespace-nowrap w-[100px] text-right pt-1">驳回原因：</label>
+                    <textarea class="flex-1 h-24 px-3 py-2 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] resize-none" placeholder="请输入驳回原因"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200">
+                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeRejectModal()">取消</button>
+                <button class="h-8 px-5 bg-red-500 text-white rounded hover:bg-red-600 transition-colors text-[13px]" onclick="submitReject()">确定驳回</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            if (tab === 'pending') {
+                document.getElementById('pendingTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('pendingTab').classList.remove('text-[#606266]');
+                document.getElementById('approvedTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('approvedTab').classList.add('text-[#606266]');
+                document.getElementById('pending-list').classList.remove('hidden');
+                document.getElementById('approved-list').classList.add('hidden');
+            } else {
+                document.getElementById('approvedTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('approvedTab').classList.remove('text-[#606266]');
+                document.getElementById('pendingTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('pendingTab').classList.add('text-[#606266]');
+                document.getElementById('approved-list').classList.remove('hidden');
+                document.getElementById('pending-list').classList.add('hidden');
+            }
+        }
+
+        function switchDrawerTab(tab) {
+            document.getElementById('basicInfoTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+            document.getElementById('basicInfoTab').classList.add('text-[#606266]');
+            document.getElementById('resourceConfigTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+            document.getElementById('resourceConfigTab').classList.add('text-[#606266]');
+            document.getElementById('approvalRecordTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+            document.getElementById('approvalRecordTab').classList.add('text-[#606266]');
+            document.getElementById('basicInfoContent').classList.add('hidden');
+            document.getElementById('resourceConfigContent').classList.add('hidden');
+            document.getElementById('approvalRecordContent').classList.add('hidden');
+            
+            if (tab === 'basic') {
+                document.getElementById('basicInfoTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('basicInfoTab').classList.remove('text-[#606266]');
+                document.getElementById('basicInfoContent').classList.remove('hidden');
+            } else if (tab === 'resource') {
+                document.getElementById('resourceConfigTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('resourceConfigTab').classList.remove('text-[#606266]');
+                document.getElementById('resourceConfigContent').classList.remove('hidden');
+            } else if (tab === 'record') {
+                document.getElementById('approvalRecordTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('approvalRecordTab').classList.remove('text-[#606266]');
+                document.getElementById('approvalRecordContent').classList.remove('hidden');
+            }
+        }
+
+        function toggleColumnFilter(filterId, event) {
+            event.stopPropagation();
+            const filter = document.getElementById(filterId);
+            filter.classList.toggle('hidden');
+        }
+
+        function closeColumnFilter(filterId) {
+            document.getElementById(filterId).classList.add('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('[id$="Filter"]') && !event.target.closest('.fa-filter')) {
+                document.querySelectorAll('[id$="Filter"]').forEach(filter => {
+                    filter.classList.add('hidden');
+                });
+            }
+        });
+
+        function openAuditDrawer() {
+            document.getElementById('quotaAuditDrawer').classList.remove('hidden');
+        }
+
+        function closeAuditDrawer() {
+            document.getElementById('quotaAuditDrawer').classList.add('hidden');
+        }
+
+        function switchViewDrawerTab(tab) {
+            document.getElementById('viewBasicInfoTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+            document.getElementById('viewBasicInfoTab').classList.add('text-[#606266]');
+            document.getElementById('viewResourceConfigTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+            document.getElementById('viewResourceConfigTab').classList.add('text-[#606266]');
+            document.getElementById('viewApprovalRecordTab').classList.remove('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+            document.getElementById('viewApprovalRecordTab').classList.add('text-[#606266]');
+            document.getElementById('viewBasicInfoContent').classList.add('hidden');
+            document.getElementById('viewResourceConfigContent').classList.add('hidden');
+            document.getElementById('viewApprovalRecordContent').classList.add('hidden');
+            
+            if (tab === 'basic') {
+                document.getElementById('viewBasicInfoTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('viewBasicInfoTab').classList.remove('text-[#606266]');
+                document.getElementById('viewBasicInfoContent').classList.remove('hidden');
+            } else if (tab === 'resource') {
+                document.getElementById('viewResourceConfigTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('viewResourceConfigTab').classList.remove('text-[#606266]');
+                document.getElementById('viewResourceConfigContent').classList.remove('hidden');
+            } else if (tab === 'record') {
+                document.getElementById('viewApprovalRecordTab').classList.add('text-[#1c7ffd]', 'border-b-2', 'border-[#1c7ffd]', 'font-medium');
+                document.getElementById('viewApprovalRecordTab').classList.remove('text-[#606266]');
+                document.getElementById('viewApprovalRecordContent').classList.remove('hidden');
+            }
+        }
+
+        function openViewDrawer() {
+            document.getElementById('quotaViewDrawer').classList.remove('hidden');
+        }
+
+        function closeViewDrawer() {
+            document.getElementById('quotaViewDrawer').classList.add('hidden');
+        }
+
+        function showAssignModal() {
+            document.getElementById('assignModal').classList.remove('hidden');
+        }
+
+        function closeAssignModal() {
+            document.getElementById('assignModal').classList.add('hidden');
+        }
+
+        function showRejectModal() {
+            document.getElementById('rejectModal').classList.remove('hidden');
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').classList.add('hidden');
+        }
+
+        function submitAssign() {
+            alert('分配成功');
+            closeAssignModal();
+            closeAuditDrawer();
+        }
+
+        function submitReject() {
+            alert('已驳回');
+            closeRejectModal();
+            closeAuditDrawer();
+        }
+    </script>
+</body>
+</html>

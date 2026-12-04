@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 合同录入</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5] min-w-0">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <!-- 面包屑 -->
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>运营管理中心</span>
+                <span class="mx-2">/</span>
+                <span>合同管理</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">合同录入</span>
+            </div>
+
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto overflow-x-hidden">
+                <!-- 合同录入面板 -->
+                <div id="apply-panel" class="flex flex-col gap-5 flex-1 min-h-0">
+                    <!-- 筛选 -->
+                    <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
+                        <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+                            <div class="flex items-center gap-3">
+                                <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">订单编号：</label>
+                                <input id="orderInput" type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">产品名称：</label>
+                                <input id="productInput" type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">数据需方：</label>
+                                <input id="partnerInput" type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400">
+                            </div>
+                            <div class="col-span-3 flex justify-end gap-3">
+                                <button onclick="applyFilter()" class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
+                                    <i class="fa-solid fa-magnifying-glass"></i> 查询
+                                </button>
+                                <button onclick="resetFilter()" class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate-right"></i> 重置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 列表 -->
+                    <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6 min-h-0">
+                        <div class="flex justify-between items-center mb-4 shrink-0">
+                            <h3 class="font-bold text-[#303133]">合同录入列表</h3>
+                            <div class="flex items-center gap-3 text-gray-400">
+                                <button type="button" onclick="openApplyModal()" class="px-4 py-1.5 bg-[#1c7ffd] text-white rounded hover:bg-blue-500 transition-colors text-sm inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-plus text-[12px]"></i>新建合同录入
+                                </button>
+                                <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd] transition-colors" onclick="applyFilter()"></i>
+                                <i class="fa-solid fa-gear cursor-pointer hover:text-[#1c7ffd] transition-colors"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 overflow-x-auto min-h-0">
+                            <table class="w-full text-left text-[13px] text-[#606266]">
+                                <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                    <tr>
+                                        <th class="py-3 px-3 text-center whitespace-nowrap w-[60px]">序号</th>
+                                        <th class="py-3 px-3 whitespace-nowrap">订单编号</th>
+                                        <th class="py-3 px-3 whitespace-nowrap">产品名称</th>
+                                        <th class="py-3 px-3 whitespace-nowrap">数据需方</th>
+                                        <th class="py-3 px-3 text-center whitespace-nowrap relative">
+                                            <div class="flex items-center justify-center gap-1">
+                                                <span>是否允许公示</span>
+                                                <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer hover:text-[#1c7ffd]" onclick="togglePublicFilter(event)"></i>
+                                            </div>
+                                            <div id="publicFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[130px] text-left">
+                                                <div class="space-y-2 mb-3">
+                                                    <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="public-check w-3.5 h-3.5" value="允许公示"> 是</label>
+                                                    <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="public-check w-3.5 h-3.5" value="不允许公示"> 否</label>
+                                                </div>
+                                                <div class="flex justify-end gap-3">
+                                                    <button type="button" class="text-[#1c7ffd] text-[13px]" onclick="applyPublicFilter()">确定</button>
+                                                    <button type="button" class="text-[#606266] text-[13px] hover:text-[#1c7ffd]" onclick="resetPublicFilter()">重置</button>
+                                                </div>
+                                            </div>
+                                        </th>
+                                        <th class="py-3 px-3 whitespace-nowrap">订单日期</th>
+                                        <th class="py-3 px-3 text-center whitespace-nowrap relative">
+                                            <div class="flex items-center justify-center gap-1">
+                                                <span>状态</span>
+                                                <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer hover:text-[#1c7ffd]" onclick="toggleStatusFilter(event)"></i>
+                                            </div>
+                                            <div id="statusFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[160px] text-left">
+                                                <div class="space-y-2 mb-3">
+                                                    <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="待审核"> 待审核</label>
+                                                    <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已退回"> 已退回</label>
+                                                    <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已通过"> 已通过</label>
+                                                    <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已撤回"> 已撤回</label>
+                                                </div>
+                                                <div class="flex justify-end gap-3">
+                                                    <button type="button" class="text-[#1c7ffd] text-[13px]" onclick="applyStatusFilter()">确定</button>
+                                                    <button type="button" class="text-[#606266] text-[13px] hover:text-[#1c7ffd]" onclick="resetStatusFilter()">重置</button>
+                                                </div>
+                                            </div>
+                                        </th>
+                                        <th class="py-3 px-3 whitespace-nowrap cursor-pointer select-none" onclick="toggleSort()">创建时间<i id="sortIcon" class="fa-solid fa-arrow-down-short-wide text-[11px] ml-1 text-[#1c7ffd]"></i></th>
+                                        <th class="py-3 px-3 text-center whitespace-nowrap">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contractTableBody" class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition-colors" data-id="1" data-order="DD20261128001" data-name="企业公共信用核验接口" data-partner="铜陵市大数据中心" data-domain="金融服务" data-form="数据接口" data-public="允许公示" data-orderdate="2026-11-28" data-status="待审核" data-createtime="2026-11-28 10:20">
+                                        <td class="py-3 px-3 text-center whitespace-nowrap"></td>
+                                        <td class="py-3 px-3 whitespace-nowrap">DD20261128001</td>
+                                        <td class="py-3 px-3 text-[#303133] whitespace-nowrap">企业公共信用核验接口</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">铜陵市大数据中心</td>
+                                        <td class="py-3 px-3 text-center whitespace-nowrap">是</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-28</td>
+                                        <td class="py-3 px-3 text-center cell-status whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center h-6 px-2.5 bg-orange-50 text-orange-600 border-orange-200 rounded-sm text-[12px] border">
+                                                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>待审核
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-28 10:20</td>
+                                        <td class="cell-actions">
+                                            <button type="button" onclick="openContractDrawer(1)" class="text-[#1c7ffd] hover:text-blue-700">查看</button><a href="javascript:void(0)" onclick="openWithdraw(this)" class="text-[#1c7ffd] hover:text-blue-700 ml-3">撤回</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors" data-id="2" data-order="DD20261201004" data-name="智慧园林资源空间分析产品" data-partner="铜陵市园林绿化管理处" data-domain="城市治理" data-form="数据集" data-public="不允许公示" data-orderdate="2026-12-01" data-status="已退回" data-createtime="2026-11-27 16:05">
+                                        <td class="py-3 px-3 text-center whitespace-nowrap"></td>
+                                        <td class="py-3 px-3 whitespace-nowrap">DD20261201004</td>
+                                        <td class="py-3 px-3 text-[#303133] whitespace-nowrap">智慧园林资源空间分析产品</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">铜陵市园林绿化管理处</td>
+                                        <td class="py-3 px-3 text-center whitespace-nowrap">否</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-12-01</td>
+                                        <td class="py-3 px-3 text-center cell-status whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center h-6 px-2.5 bg-red-50 text-red-600 border-red-200 rounded-sm text-[12px] border">
+                                                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已退回
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-27 16:05</td>
+                                        <td class="cell-actions">
+                                            <button type="button" onclick="openContractDrawer(2)" class="text-[#1c7ffd] hover:text-blue-700">查看</button><button type="button" onclick="openApplyModal(2)" class="text-[#1c7ffd] hover:text-blue-700 ml-3">编辑</button><a href="javascript:void(0)" onclick="openDelete(this)" class="text-red-500 hover:text-red-600 ml-3">删除</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors" data-id="3" data-order="DD20261115002" data-name="环卫收运运行监管API" data-partner="铜陵市环境卫生管理处" data-domain="城市治理" data-form="数据接口" data-public="允许公示" data-orderdate="2026-11-15" data-status="已通过" data-createtime="2026-11-15 09:40">
+                                        <td class="py-3 px-3 text-center whitespace-nowrap"></td>
+                                        <td class="py-3 px-3 whitespace-nowrap">DD20261115002</td>
+                                        <td class="py-3 px-3 text-[#303133] whitespace-nowrap">环卫收运运行监管API</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">铜陵市环境卫生管理处</td>
+                                        <td class="py-3 px-3 text-center whitespace-nowrap">是</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-15</td>
+                                        <td class="py-3 px-3 text-center cell-status whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center h-6 px-2.5 bg-green-50 text-green-600 border-green-200 rounded-sm text-[12px] border">
+                                                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已通过
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-15 09:40</td>
+                                        <td class="cell-actions">
+                                            <button type="button" onclick="openContractDrawer(3)" class="text-[#1c7ffd] hover:text-blue-700">查看</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors" data-id="4" data-order="DD20261110005" data-name="停充一体化运营分析报告" data-partner="铜陵市停车管理服务中心" data-domain="交通运输" data-form="数据报告" data-public="允许公示" data-orderdate="2026-11-10" data-status="已撤回" data-createtime="2026-11-10 14:10">
+                                        <td class="py-3 px-3 text-center whitespace-nowrap"></td>
+                                        <td class="py-3 px-3 whitespace-nowrap">DD20261110005</td>
+                                        <td class="py-3 px-3 text-[#303133] whitespace-nowrap">停充一体化运营分析报告</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">铜陵市停车管理服务中心</td>
+                                        <td class="py-3 px-3 text-center whitespace-nowrap">是</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-10</td>
+                                        <td class="py-3 px-3 text-center cell-status whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center h-6 px-2.5 bg-red-50 text-red-600 border-red-200 rounded-sm text-[12px] border">
+                                                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已撤回
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-10 14:10</td>
+                                        <td class="cell-actions">
+                                            <button type="button" onclick="openContractDrawer(4)" class="text-[#1c7ffd] hover:text-blue-700">查看</button><button type="button" onclick="openApplyModal(4)" class="text-[#1c7ffd] hover:text-blue-700 ml-3">编辑</button><a href="javascript:void(0)" onclick="openDelete(this)" class="text-red-500 hover:text-red-600 ml-3">删除</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors" data-id="5" data-order="DD20261028005" data-name="企业公共信用核验接口" data-partner="铜陵市发展和改革委员会" data-domain="金融服务" data-form="数据接口" data-public="不允许公示" data-orderdate="2026-10-28" data-status="已通过" data-createtime="2026-10-30 11:00">
+                                        <td class="py-3 px-3 text-center whitespace-nowrap"></td>
+                                        <td class="py-3 px-3 whitespace-nowrap">DD20261028005</td>
+                                        <td class="py-3 px-3 text-[#303133] whitespace-nowrap">企业公共信用核验接口</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">铜陵市发展和改革委员会</td>
+                                        <td class="py-3 px-3 text-center whitespace-nowrap">否</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-10-28</td>
+                                        <td class="py-3 px-3 text-center cell-status whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center h-6 px-2.5 bg-green-50 text-green-600 border-green-200 rounded-sm text-[12px] border">
+                                                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已通过
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-10-30 11:00</td>
+                                        <td class="cell-actions">
+                                            <button type="button" onclick="openContractDrawer(5)" class="text-[#1c7ffd] hover:text-blue-700">查看</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors" data-id="6" data-order="DD20261130006" data-name="城市交通流量分析接口" data-partner="铜陵市交通运输局" data-domain="交通运输" data-form="数据接口" data-public="允许公示" data-orderdate="2026-11-30" data-status="待审核" data-createtime="2026-11-30 09:20">
+                                        <td class="py-3 px-3 text-center whitespace-nowrap"></td>
+                                        <td class="py-3 px-3 whitespace-nowrap">DD20261130006</td>
+                                        <td class="py-3 px-3 text-[#303133] whitespace-nowrap">城市交通流量分析接口</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">铜陵市交通运输局</td>
+                                        <td class="py-3 px-3 text-center whitespace-nowrap">是</td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-30</td>
+                                        <td class="py-3 px-3 text-center cell-status whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center h-6 px-2.5 bg-orange-50 text-orange-600 border-orange-200 rounded-sm text-[12px] border">
+                                                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>待审核
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-3 whitespace-nowrap">2026-11-30 09:20</td>
+                                        <td class="cell-actions">
+                                            <button type="button" onclick="openContractDrawer(6)" class="text-[#1c7ffd] hover:text-blue-700">查看</button><a href="javascript:void(0)" onclick="openWithdraw(this)" class="text-[#1c7ffd] hover:text-blue-700 ml-3">撤回</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-end items-center mt-4 text-[#606266] text-sm shrink-0">
+                            <span class="mr-4">共 <span id="contractCount">6</span> 条</span>
+                            <div class="flex items-center gap-1">
+                                <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                    <i class="fa-solid fa-angle-left"></i>
+                                </button>
+                                <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                                <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                    <i class="fa-solid fa-angle-right"></i>
+                                </button>
+                            </div>
+                            <div class="relative ml-4 w-[90px]">
+                                <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                    <option>10 条/页</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 合同详情抽屉遮罩 -->
+    <div id="contractDrawerOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-40 hidden" onclick="closeContractDrawer()"></div>
+
+    <!-- 合同详情抽屉 -->
+    <div id="contractDrawer" class="fixed top-0 right-0 w-[720px] max-w-[94vw] h-full bg-white z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+        <div class="h-[46px] bg-white border-b border-gray-200 flex items-center justify-between px-6 shrink-0">
+            <span class="text-[#303133] text-[14px] font-medium">合同录入详情</span>
+            <button type="button" onclick="closeContractDrawer()" class="text-gray-400 hover:text-[#1c7ffd] transition-colors"><i class="fa-solid fa-xmark text-[16px]"></i></button>
+        </div>
+        <div id="contractDrawerSummary" class="px-6 py-5 bg-[#fafafa] border-b border-gray-100 shrink-0"></div>
+        <div class="flex items-center gap-8 px-6 border-b border-gray-100 bg-white shrink-0">
+            <div id="drawerTabBasic" class="py-3 text-[14px] text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer" onclick="switchDrawerTab('basic')">基本信息</div>
+            <div id="drawerTabAudit" class="py-3 text-[14px] text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors" onclick="switchDrawerTab('audit')">审批记录</div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6">
+            <div id="drawerBasic"></div>
+            <div id="drawerAudit" class="hidden"></div>
+        </div>
+    </div>
+
+    <!-- 撤回确认弹窗 -->
+    <div id="withdrawModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeWithdraw()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] bg-white rounded-lg shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <span class="font-medium text-[#303133]">撤回确认</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeWithdraw()"></i>
+            </div>
+            <div class="p-6 flex items-start gap-3">
+                <i class="fa-solid fa-circle-question text-orange-500 text-xl mt-0.5"></i>
+                <div>
+                    <div class="text-[#303133] text-[14px]">确定要撤回该合同录入吗？</div>
+                    <div id="withdrawName" class="text-[#909399] text-[13px] mt-2"></div>
+                    <div class="text-[#909399] text-[13px] mt-1">撤回后状态变更为「已撤回」，可编辑后重新提交。</div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200">
+                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeWithdraw()">取消</button>
+                <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="confirmWithdraw()">确定撤回</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新建/编辑合同录入弹窗 -->
+    <div id="applyModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeApplyModal()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] max-w-[92vw] max-h-[88vh] bg-white rounded-lg shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 shrink-0">
+                <span id="applyModalTitle" class="font-medium text-[#303133]">新建合同录入</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-gray-600" onclick="closeApplyModal()"></i>
+            </div>
+            <div class="p-6 overflow-y-auto flex flex-col gap-6">
+                <!-- 交易信息 -->
+                <div>
+                    <div class="text-[14px] font-bold text-[#303133] mb-3">交易信息</div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0">交易订单：</label>
+                        <div class="relative flex-1">
+                            <select id="orderSelect" onchange="fillOrderInfo()" class="w-full h-9 pl-3 pr-8 border border-gray-300 rounded text-[13px] text-[#303133] focus:border-[#1c7ffd] focus:outline-none appearance-none bg-white">
+                                <option value="">请选择交易订单</option>
+                                <option value="DD20261128001">DD20261128001｜企业公共信用核验接口</option>
+                                <option value="DD20261115002">DD20261115002｜环卫收运运行监管API</option>
+                                <option value="DD20261120003">DD20261120003｜城市运行综合分析报告</option>
+                                <option value="DD20261201004">DD20261201004｜智慧园林资源空间分析产品</option>
+                                <option value="DD20261110005">DD20261110005｜停充一体化运营分析报告</option>
+                                <option value="DD20261130006">DD20261130006｜城市交通流量分析接口</option>
+                                <option value="DD20261028005">DD20261028005｜企业公共信用核验接口</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-[#909399] pointer-events-none"></i>
+                        </div>
+                    </div>
+                    <div id="orderInfo" class="hidden mt-3 ml-[108px] bg-[#f5f9ff] border border-blue-100 rounded p-3 text-[13px] text-[#606266] grid grid-cols-2 gap-y-2"></div>
+                </div>
+
+                <!-- 合同信息 -->
+                <div>
+                    <div class="text-[14px] font-bold text-[#303133] mb-3">合同信息</div>
+                    <div class="flex items-start gap-3">
+                        <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0 pt-2">合同文件：</label>
+                        <div class="flex-1">
+                            <label for="contractFile" class="block border border-dashed border-gray-300 rounded-lg py-5 text-center cursor-pointer hover:border-[#1c7ffd] transition-colors">
+                                <i class="fa-solid fa-cloud-arrow-up text-[22px] text-[#1c7ffd]"></i>
+                                <div class="text-[13px] text-[#606266] mt-2">点击上传合同文件</div>
+                                <div class="text-[12px] text-[#909399] mt-1">选择交易订单后自动带入合同文件，可重新上传</div>
+                            </label>
+                            <input id="contractFile" type="file" class="hidden" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleContractFile(this)">
+                            <div id="fileName" class="hidden mt-2 text-[13px] text-[#1c7ffd] flex items-center gap-2">
+                                <i class="fa-solid fa-file-lines"></i>
+                                <span></span>
+                                <i class="fa-solid fa-xmark text-gray-400 hover:text-red-500 cursor-pointer" onclick="clearContractFile()"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 mt-4">
+                        <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0 pt-1">其他文件：</label>
+                        <div class="flex-1">
+                            <label for="otherFile" class="inline-flex items-center gap-2 h-8 px-3 border border-dashed border-gray-300 rounded text-[13px] text-[#1c7ffd] cursor-pointer hover:border-[#1c7ffd] transition-colors">
+                                <i class="fa-solid fa-paperclip text-[12px]"></i>上传其他文件（选填）
+                            </label>
+                            <input id="otherFile" type="file" class="hidden" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" onchange="handleOtherFile(this)">
+                            <div id="otherFileName" class="hidden mt-2 text-[13px] text-[#1c7ffd] flex items-center gap-2">
+                                <i class="fa-solid fa-file-lines"></i>
+                                <span></span>
+                                <i class="fa-solid fa-xmark text-gray-400 hover:text-red-500 cursor-pointer" onclick="clearOtherFile()"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-4">
+                        <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0">是否允许公示：</label>
+                        <label class="flex items-center gap-2 text-[13px] text-[#303133] cursor-pointer">
+                            <input type="radio" name="allowPublic" value="允许公示" checked class="w-4 h-4 accent-[#1c7ffd]">是
+                        </label>
+                        <label class="flex items-center gap-2 text-[13px] text-[#303133] cursor-pointer ml-4">
+                            <input type="radio" name="allowPublic" value="不允许公示" class="w-4 h-4 accent-[#1c7ffd]">否
+                        </label>
+                    </div>
+                    <div class="flex items-start gap-3 mt-4">
+                        <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0 pt-2">备注：</label>
+                        <textarea id="remarkInput" rows="3" placeholder="请输入备注信息（选填）" class="flex-1 px-3 py-2 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] placeholder-gray-400 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200 shrink-0">
+                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeApplyModal()">取消</button>
+                <button id="applySubmitBtn" class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px]" onclick="submitApply()">提交审核</button>
+            </div>
+        </div>
+    </div>
+    <!-- 删除确认弹窗 -->
+    <div id="deleteModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="closeDelete()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] bg-white rounded-lg shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <span class="font-medium text-[#303133]">删除确认</span>
+                <i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-[#606266]" onclick="closeDelete()"></i>
+            </div>
+            <div class="p-6">
+                <div class="text-[#303133] text-[14px]">确定要删除该合同录入吗？</div>
+                <div id="deleteName" class="text-[#909399] text-[13px] mt-2"></div>
+                <div class="text-red-500 text-[13px] mt-1">删除后不可恢复，请谨慎操作。</div>
+            </div>
+            <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-200">
+                <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px]" onclick="closeDelete()">取消</button>
+                <button class="h-8 px-5 bg-red-500 text-white rounded hover:bg-red-600 transition-colors text-[13px]" onclick="confirmDelete()">确定删除</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-[72px] right-6 bg-[#f0f9eb] border border-[#e1f3d8] text-[#67c23a] px-4 py-2 rounded shadow-sm z-[80] flex items-center gap-2 transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastText">操作成功</span>
+    </div>
+
+    <script>
+        function getContractRows() {
+            return Array.prototype.slice.call(document.querySelectorAll('#contractTableBody tr'));
+        }
+
+        const uiState = { statuses: [], publics: [], sortDir: 'desc' };
+
+        function applyFilter() {
+            const order = document.getElementById('orderInput').value.trim().toLowerCase();
+            const product = document.getElementById('productInput').value.trim().toLowerCase();
+            const partner = document.getElementById('partnerInput').value.trim().toLowerCase();
+            const rows = getContractRows();
+
+            const visible = rows.filter(function (row) {
+                const rowOrder = (row.dataset.order || '').toLowerCase();
+                const rowProduct = (row.dataset.name || '').toLowerCase();
+                const rowPartner = (row.dataset.partner || '').toLowerCase();
+                const matchOrder = !order || rowOrder.indexOf(order) > -1;
+                const matchProduct = !product || rowProduct.indexOf(product) > -1;
+                const matchPartner = !partner || rowPartner.indexOf(partner) > -1;
+                const matchPublic = !uiState.publics.length || uiState.publics.indexOf(row.dataset.public) > -1;
+                const matchStatus = !uiState.statuses.length || uiState.statuses.indexOf(row.dataset.status) > -1;
+                return matchOrder && matchProduct && matchPartner && matchPublic && matchStatus;
+            });
+
+            visible.sort(function (a, b) {
+                const av = a.dataset.createtime || '';
+                const bv = b.dataset.createtime || '';
+                return uiState.sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+            });
+
+            rows.forEach(function (row) { row.style.display = 'none'; });
+            const tbody = document.getElementById('contractTableBody');
+            visible.forEach(function (row, index) {
+                row.style.display = '';
+                row.cells[0].textContent = index + 1;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('contractCount').textContent = visible.length;
+        }
+
+        function toggleStatusFilter(e) {
+            e.stopPropagation();
+            document.getElementById('statusFilter').classList.toggle('hidden');
+        }
+
+        function applyStatusFilter() {
+            uiState.statuses = Array.prototype.map.call(document.querySelectorAll('.status-check:checked'), function (box) {
+                return box.value;
+            });
+            document.getElementById('statusFilter').classList.add('hidden');
+            applyFilter();
+        }
+
+        function resetStatusFilter() {
+            document.querySelectorAll('.status-check').forEach(function (box) { box.checked = false; });
+            uiState.statuses = [];
+            document.getElementById('statusFilter').classList.add('hidden');
+            applyFilter();
+        }
+
+        function togglePublicFilter(e) {
+            e.stopPropagation();
+            document.getElementById('publicFilter').classList.toggle('hidden');
+        }
+
+        function applyPublicFilter() {
+            uiState.publics = Array.prototype.map.call(document.querySelectorAll('.public-check:checked'), function (box) {
+                return box.value;
+            });
+            document.getElementById('publicFilter').classList.add('hidden');
+            applyFilter();
+        }
+
+        function resetPublicFilter() {
+            document.querySelectorAll('.public-check').forEach(function (box) { box.checked = false; });
+            uiState.publics = [];
+            document.getElementById('publicFilter').classList.add('hidden');
+            applyFilter();
+        }
+
+        function toggleSort() {
+            uiState.sortDir = uiState.sortDir === 'desc' ? 'asc' : 'desc';
+            const icon = document.getElementById('sortIcon');
+            icon.className = 'fa-solid ' + (uiState.sortDir === 'desc' ? 'fa-arrow-down-short-wide' : 'fa-arrow-up-short-wide') + ' text-[11px] ml-1 text-[#1c7ffd]';
+            applyFilter();
+        }
+
+        function resetFilter() {
+            document.getElementById('orderInput').value = '';
+            document.getElementById('productInput').value = '';
+            document.getElementById('partnerInput').value = '';
+            uiState.statuses = [];
+            uiState.publics = [];
+            uiState.sortDir = 'desc';
+            document.querySelectorAll('.status-check').forEach(function (box) { box.checked = false; });
+            document.querySelectorAll('.public-check').forEach(function (box) { box.checked = false; });
+            document.getElementById('sortIcon').className = 'fa-solid fa-arrow-down-short-wide text-[11px] ml-1 text-[#1c7ffd]';
+            applyFilter();
+        }
+
+        let withdrawRow = null;
+
+        function openWithdraw(el) {
+            withdrawRow = el.closest('tr');
+            if (!withdrawRow) return;
+            document.getElementById('withdrawName').textContent = '产品名称：' + (withdrawRow.dataset.name || '') + '　　订单编号：' + (withdrawRow.dataset.order || '');
+            document.getElementById('withdrawModal').classList.remove('hidden');
+        }
+
+        function closeWithdraw() {
+            document.getElementById('withdrawModal').classList.add('hidden');
+            withdrawRow = null;
+        }
+
+        function confirmWithdraw() {
+            if (!withdrawRow) return;
+            const row = withdrawRow;
+            const id = row.dataset.id;
+
+            row.dataset.status = '已撤回';
+            row.querySelector('.cell-status').innerHTML =
+                '<span class="inline-flex items-center justify-center h-6 px-2.5 bg-red-50 text-red-600 rounded-sm text-[12px] border border-red-200">' +
+                '<i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已撤回</span>';
+            row.querySelector('.cell-actions').innerHTML =
+                '<button type="button" onclick="openContractDrawer(' + id + ')" class="text-[#1c7ffd] hover:text-blue-700">查看</button>' +
+                '<button type="button" onclick="openApplyModal(' + id + ')" class="text-[#1c7ffd] hover:text-blue-700 ml-3">编辑</button>' +
+                '<a href="javascript:void(0)" onclick="openDelete(this)" class="text-red-500 hover:text-red-600 ml-3">删除</a>';
+
+            closeWithdraw();
+            applyFilter();
+            showToast('合同录入已撤回');
+        }
+
+        let deleteRow = null;
+
+        function openDelete(el) {
+            deleteRow = el.closest('tr');
+            if (!deleteRow) return;
+            document.getElementById('deleteName').textContent = '产品名称：' + (deleteRow.dataset.name || '') + '　　订单编号：' + (deleteRow.dataset.order || '');
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDelete() {
+            document.getElementById('deleteModal').classList.add('hidden');
+            deleteRow = null;
+        }
+
+        function confirmDelete() {
+            if (!deleteRow) return;
+            deleteRow.remove();
+            closeDelete();
+            applyFilter();
+            showToast('合同录入已删除');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.add('opacity-0', '-translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        /* ============ 新建/编辑合同录入弹窗 ============ */
+        const tradeOrders = {
+            'DD20261128001': { order: 'DD20261128001', name: '企业信用数据产品交易合同', partner: '铜陵市大数据中心', product: '企业公共信用核验接口', domain: '金融服务', form: '数据接口', amount: '12.00', date: '2026-11-28', file: '企业公共信用核验接口_交易合同.pdf' },
+            'DD20261115002': { order: 'DD20261115002', name: '环卫收运监管接口采购合同', partner: '铜陵市环境卫生管理处', product: '环卫收运运行监管API', domain: '城市治理', form: '数据接口', amount: '6.80', date: '2026-11-15', file: '环卫收运运行监管API_交易合同.pdf' },
+            'DD20261120003': { order: 'DD20261120003', name: '城市运行数据综合分析服务合同', partner: '铜陵市城市管理局', product: '城市运行综合分析报告', domain: '城市治理', form: '数据报告', amount: '13.40', date: '2026-11-20', file: '城市运行综合分析报告_交易合同.pdf' },
+            'DD20261201004': { order: 'DD20261201004', name: '智慧园林空间分析数据服务合同', partner: '铜陵市园林绿化管理处', product: '智慧园林资源空间分析产品', domain: '城市治理', form: '数据集', amount: '8.50', date: '2026-12-01', file: '智慧园林资源空间分析产品_交易合同.pdf' },
+            'DD20261110005': { order: 'DD20261110005', name: '停充一体化运营分析服务合同', partner: '铜陵市停车管理服务中心', product: '停充一体化运营分析报告', domain: '交通运输', form: '数据报告', amount: '9.60', date: '2026-11-10', file: '停充一体化运营分析报告_交易合同.pdf' },
+            'DD20261130006': { order: 'DD20261130006', name: '城市交通流量数据服务合同', partner: '铜陵市交通运输局', product: '城市交通流量分析接口', domain: '交通运输', form: '数据接口', amount: '11.20', date: '2026-11-30', file: '城市交通流量分析接口_交易合同.pdf' },
+            'DD20261028005': { order: 'DD20261028005', name: '公共信用核验接口服务合同', partner: '铜陵市发展和改革委员会', product: '企业公共信用核验接口', domain: '金融服务', form: '数据接口', amount: '15.00', date: '2026-10-28', file: '企业公共信用核验接口_交易合同.pdf' }
+        };
+
+        let editingRow = null;
+        let uploadedFileName = '';
+        let otherFileNames = '';
+
+        function openApplyModal(id) {
+            editingRow = id ? document.querySelector('#contractTableBody tr[data-id="' + id + '"]') : null;
+            document.getElementById('applyModalTitle').textContent = editingRow ? '编辑合同录入' : '新建合同录入';
+            document.getElementById('applySubmitBtn').textContent = editingRow ? '保存' : '提交审核';
+
+            const select = document.getElementById('orderSelect');
+            select.value = '';
+            document.getElementById('orderInfo').classList.add('hidden');
+            document.getElementById('orderInfo').innerHTML = '';
+            document.getElementById('contractFile').value = '';
+            clearContractFile();
+            clearOtherFile();
+            document.getElementById('remarkInput').value = '';
+
+            document.querySelector('input[name="allowPublic"][value="允许公示"]').checked = true;
+
+            if (editingRow) {
+                const orderKey = editingRow.dataset.order;
+                if (orderKey && tradeOrders[orderKey]) {
+                    select.value = orderKey;
+                    fillOrderInfo();
+                }
+                const isPublic = editingRow.dataset.public || '允许公示';
+                const publicRadio = document.querySelector('input[name="allowPublic"][value="' + isPublic + '"]');
+                if (publicRadio) publicRadio.checked = true;
+
+                if (editingRow.dataset.file) setContractFile(editingRow.dataset.file);
+                if (editingRow.dataset.otherfile) {
+                    otherFileNames = editingRow.dataset.otherfile;
+                    document.querySelector('#otherFileName span').textContent = otherFileNames;
+                    document.getElementById('otherFileName').classList.remove('hidden');
+                }
+                document.getElementById('remarkInput').value = editingRow.dataset.remark || '';
+            }
+
+            document.getElementById('applyModal').classList.remove('hidden');
+        }
+
+        function closeApplyModal() {
+            document.getElementById('applyModal').classList.add('hidden');
+            editingRow = null;
+        }
+
+        function fillOrderInfo() {
+            const order = tradeOrders[document.getElementById('orderSelect').value];
+            const box = document.getElementById('orderInfo');
+            if (!order) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML =
+                '<div>订单编号：' + order.order + '</div>' +
+                '<div>产品名称：' + order.product + '</div>' +
+                '<div>数据需方：' + order.partner + '</div>' +
+                '<div>订单日期：' + order.date + '</div>';
+            box.classList.remove('hidden');
+
+            if (order.file) setContractFile(order.file);
+        }
+
+        function setContractFile(name) {
+            uploadedFileName = name;
+            document.getElementById('contractFile').value = '';
+            document.querySelector('#fileName span').textContent = name;
+            document.getElementById('fileName').classList.remove('hidden');
+        }
+
+        function handleContractFile(input) {
+            if (!input.files || !input.files.length) return;
+            setContractFile(input.files[0].name);
+        }
+
+        function clearContractFile() {
+            uploadedFileName = '';
+            document.getElementById('contractFile').value = '';
+            document.getElementById('fileName').classList.add('hidden');
+            document.querySelector('#fileName span').textContent = '';
+        }
+
+        function handleOtherFile(input) {
+            if (!input.files || !input.files.length) return;
+            otherFileNames = Array.prototype.map.call(input.files, function (file) { return file.name; }).join('、');
+            document.querySelector('#otherFileName span').textContent = otherFileNames;
+            document.getElementById('otherFileName').classList.remove('hidden');
+        }
+
+        function clearOtherFile() {
+            otherFileNames = '';
+            document.getElementById('otherFile').value = '';
+            document.getElementById('otherFileName').classList.add('hidden');
+            document.querySelector('#otherFileName span').textContent = '';
+        }
+
+        function submitApply() {
+            const key = document.getElementById('orderSelect').value;
+            if (!key) {
+                showToast('请选择交易订单');
+                return;
+            }
+            if (!uploadedFileName) {
+                showToast('请上传合同文件');
+                return;
+            }
+
+            const order = tradeOrders[key];
+            const isPublic = document.querySelector('input[name="allowPublic"]:checked').value;
+            const remark = document.getElementById('remarkInput').value.trim();
+            const now = new Date();
+            const dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+            const timeStr = dateStr + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+            if (editingRow) {
+                const id = editingRow.dataset.id;
+                editingRow.dataset.order = key;
+                editingRow.dataset.name = order.product;
+                editingRow.dataset.partner = order.partner;
+                editingRow.dataset.domain = order.domain;
+                editingRow.dataset.form = order.form;
+                editingRow.dataset.public = isPublic;
+                editingRow.dataset.orderdate = order.date;
+                editingRow.dataset.file = uploadedFileName;
+                editingRow.dataset.otherfile = otherFileNames;
+                editingRow.dataset.remark = remark;
+                editingRow.cells[1].textContent = key;
+                editingRow.cells[2].textContent = order.product;
+                editingRow.cells[3].textContent = order.partner;
+                editingRow.cells[4].textContent = isPublic === '允许公示' ? '是' : '否';
+                editingRow.cells[5].textContent = order.date;
+
+                if (contractDrawerData[id]) {
+                    contractDrawerData[id].name = order.name;
+                    contractDrawerData[id].partner = order.partner;
+                    contractDrawerData[id].amount = order.amount + ' 万元';
+                    contractDrawerData[id].signDate = order.date;
+                    contractDrawerData[id].product = order.product;
+                    contractDrawerData[id].isPublic = isPublic;
+                    contractDrawerData[id].contractFile = uploadedFileName;
+                    contractDrawerData[id].otherFile = otherFileNames;
+                    contractDrawerData[id].remark = remark;
+                }
+
+                closeApplyModal();
+                applyFilter();
+                showToast('合同录入已保存');
+                return;
+            }
+
+            const ids = getContractRows().map(function (row) { return Number(row.dataset.id) || 0; });
+            const newId = (ids.length ? Math.max.apply(null, ids) : 0) + 1;
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-gray-50 transition-colors';
+            tr.dataset.id = newId;
+            tr.dataset.order = key;
+            tr.dataset.name = order.product;
+            tr.dataset.partner = order.partner;
+            tr.dataset.domain = order.domain;
+            tr.dataset.form = order.form;
+            tr.dataset.public = isPublic;
+            tr.dataset.orderdate = order.date;
+            tr.dataset.status = '待审核';
+            tr.dataset.createtime = timeStr;
+            tr.dataset.file = uploadedFileName;
+            tr.dataset.otherfile = otherFileNames;
+            tr.dataset.remark = remark;
+            tr.innerHTML =
+                '<td class="py-3 px-3 text-center whitespace-nowrap"></td>' +
+                '<td class="py-3 px-3 whitespace-nowrap">' + key + '</td>' +
+                '<td class="py-3 px-3 text-[#303133] whitespace-nowrap">' + order.product + '</td>' +
+                '<td class="py-3 px-3 whitespace-nowrap">' + order.partner + '</td>' +
+                '<td class="py-3 px-3 text-center whitespace-nowrap">' + (isPublic === '允许公示' ? '是' : '否') + '</td>' +
+                '<td class="py-3 px-3 whitespace-nowrap">' + order.date + '</td>' +
+                '<td class="py-3 px-3 text-center cell-status whitespace-nowrap"><span class="inline-flex items-center justify-center h-6 px-2.5 bg-orange-50 text-orange-600 rounded-sm text-[12px] border border-orange-200"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>待审核</span></td>' +
+                '<td class="py-3 px-3 whitespace-nowrap">' + timeStr + '</td>' +
+                '<td class="cell-actions"><button type="button" onclick="openContractDrawer(' + newId + ')" class="text-[#1c7ffd] hover:text-blue-700">查看</button>' +
+                '<a href="javascript:void(0)" onclick="openWithdraw(this)" class="text-[#1c7ffd] hover:text-blue-700 ml-3">撤回</a></td>';
+
+            document.getElementById('contractTableBody').prepend(tr);
+
+            contractDrawerData[newId] = {
+                name: order.name,
+                no: 'TLHT-' + key.slice(-8),
+                partner: order.partner,
+                creditCode: '—',
+                contact: '—',
+                phone: '—',
+                amount: order.amount + ' 万元',
+                signDate: order.date,
+                period: '待补充',
+                product: order.product,
+                isPublic: isPublic,
+                contractFile: uploadedFileName,
+                otherFile: otherFileNames,
+                remark: remark,
+                summary: '由交易订单 ' + key + ' 生成，合同文件：' + uploadedFileName,
+                records: [
+                    { role: '运营机构 · 张伟', time: timeStr, text: '提交合同录入', type: 'submit' }
+                ]
+            };
+
+            closeApplyModal();
+            resetFilter();
+            showToast('合同录入已提交审核');
+        }
+
+        /* ============ 合同详情抽屉 ============ */
+        const contractDrawerData = {
+            1: {
+                name: '企业信用数据产品交易合同',
+                no: 'TLHT-2026-1128-001',
+                partner: '铜陵市大数据中心',
+                creditCode: '12340700MB1K8L2X9T',
+                contact: '王磊',
+                phone: '0562-2836100',
+                amount: '12.00 万元',
+                signDate: '2026-11-28',
+                period: '2026-12-01 至 2027-11-30',
+                product: '企业公共信用核验接口',
+                isPublic: '允许公示',
+                summary: '需方采购企业公共信用核验接口服务，用于对市场主体信用状况进行在线核验，合同期内按接口调用量结算。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-11-28 10:20', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构 · 李静', time: '2026-11-29 09:15', text: '受理合同录入，待审核', type: 'pending' }
+                ]
+            },
+            2: {
+                name: '智慧园林空间分析数据服务合同',
+                no: 'TLHT-2026-1127-002',
+                partner: '铜陵市园林绿化管理处',
+                creditCode: '12340700MB1F5C7Q2W',
+                contact: '陈晓东',
+                phone: '0562-2876345',
+                amount: '8.50 万元',
+                signDate: '2026-11-27',
+                period: '2026-12-05 至 2027-12-04',
+                product: '智慧园林资源空间分析产品',
+                isPublic: '不允许公示',
+                summary: '需方采购智慧园林资源空间分析产品，用于园林绿化资源分布统计与空间规划辅助决策，服务期内提供季度分析报告。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-11-27 16:05', text: '提交合同录入', type: 'submit' }
+                ]
+            },
+            3: {
+                name: '环卫收运监管接口采购合同',
+                no: 'TLHT-2026-1115-003',
+                partner: '铜陵市环境卫生管理处',
+                creditCode: '12340700MB1G9D4R8Y',
+                contact: '刘敏',
+                phone: '0562-2812907',
+                amount: '6.80 万元',
+                signDate: '2026-11-15',
+                period: '2026-11-20 至 2027-11-19',
+                product: '环卫收运运行监管API',
+                isPublic: '允许公示',
+                summary: '需方采购环卫收运运行监管接口，用于收运车辆与作业线路的实时监管，合同期内提供接口调用与运维支持。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-11-15 09:40', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构 · 李静', time: '2026-11-16 10:05', text: '受理合同录入', type: 'pending' },
+                    { role: '监管机构 · 李静', time: '2026-11-18 15:30', text: '审核通过，合同已发布', type: 'pass' }
+                ]
+            },
+            4: {
+                name: '停充一体化运营分析服务合同',
+                no: 'TLHT-2026-1110-004',
+                partner: '铜陵市停车管理服务中心',
+                creditCode: '12340700MB1H3E6T5P',
+                contact: '赵鹏',
+                phone: '0562-2887654',
+                amount: '9.60 万元',
+                signDate: '2026-11-10',
+                period: '2026-11-15 至 2027-11-14',
+                product: '停充一体化运营分析报告',
+                isPublic: '允许公示',
+                summary: '需方采购停充一体化运营分析服务，按月获取停车与充电设施运营分析报告，用于资源优化配置。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-11-10 11:25', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构 · 李静', time: '2026-11-11 09:50', text: '受理合同录入', type: 'pending' },
+                    { role: '运营机构 · 张伟', time: '2026-11-12 14:10', text: '撤回合同录入', type: 'back' }
+                ]
+            },
+            5: {
+                name: '公共信用核验接口服务合同',
+                no: 'TLHT-2026-1030-005',
+                partner: '铜陵市发展和改革委员会',
+                creditCode: '12340700MB1B2A8N6J',
+                contact: '周涛',
+                phone: '0562-2823456',
+                amount: '15.00 万元',
+                signDate: '2026-10-30',
+                period: '2026-11-01 至 2027-10-31',
+                product: '企业公共信用核验接口',
+                isPublic: '不允许公示',
+                summary: '需方采购企业公共信用核验接口服务，用于政务服务事项办理过程中的信用核查，合同期内提供接口调用与技术支持。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-10-30 14:00', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构 · 李静', time: '2026-10-31 09:20', text: '受理合同录入', type: 'pending' },
+                    { role: '监管机构 · 李静', time: '2026-11-02 16:40', text: '审核通过，合同已发布', type: 'pass' }
+                ]
+            },
+            6: {
+                name: '城市交通流量数据服务合同',
+                no: 'TLHT-2026-1130-006',
+                partner: '铜陵市交通运输局',
+                creditCode: '12340700MB1C7F9K3M',
+                contact: '孙晨',
+                phone: '0562-2861234',
+                amount: '11.20 万元',
+                signDate: '2026-11-30',
+                period: '2026-12-10 至 2027-12-09',
+                product: '城市交通流量分析接口',
+                isPublic: '允许公示',
+                summary: '需方采购城市交通流量分析接口，用于主要道路流量监测与拥堵分析，合同期内按调用量与报告交付结算。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-11-30 17:10', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构 · 李静', time: '2026-12-01 09:30', text: '受理合同录入，待审核', type: 'pending' }
+                ]
+            },
+            7: {
+                name: '城市运行数据综合分析服务合同',
+                no: 'TLHT-2026-1120-007',
+                partner: '铜陵市城市管理局',
+                creditCode: '12340700MB1D4B6V2H',
+                contact: '吴倩',
+                phone: '0562-2845678',
+                amount: '13.40 万元',
+                signDate: '2026-11-20',
+                period: '2026-11-25 至 2027-11-24',
+                product: '城市运行综合分析报告',
+                isPublic: '允许公示',
+                summary: '需方采购城市运行数据综合分析服务，按季度获取城市运行态势分析报告，支撑城市精细化管理决策。',
+                records: [
+                    { role: '运营机构 · 张伟', time: '2026-11-20 10:45', text: '提交合同录入', type: 'submit' },
+                    { role: '监管机构 · 李静', time: '2026-11-21 09:30', text: '受理合同录入', type: 'pending' },
+                    { role: '监管机构 · 李静', time: '2026-11-23 15:20', text: '审核通过，合同已发布', type: 'pass' }
+                ]
+            }
+        };
+
+        const CONTRACT_FILES = [
+            { name: '合同扫描件.pdf', size: '2.4MB', icon: 'fa-file-pdf', color: 'text-red-500' },
+            { name: '双方盖章页.jpg', size: '1.1MB', icon: 'fa-file-image', color: 'text-emerald-500' },
+            { name: '数据产品清单.xlsx', size: '380KB', icon: 'fa-file-excel', color: 'text-green-600' }
+        ];
+
+        const CONTRACT_RECORD_STYLE = {
+            submit: { icon: 'fa-user', cls: 'bg-blue-50 text-[#1c7ffd]' },
+            pending: { icon: 'fa-clock', cls: 'bg-orange-50 text-orange-500' },
+            pass: { icon: 'fa-check', cls: 'bg-green-50 text-green-500' },
+            back: { icon: 'fa-rotate-left', cls: 'bg-red-50 text-red-500' }
+        };
+
+        function drawerStat(label, value) {
+            return '<div>' +
+                '<div class="text-[#909399] text-[12px] mb-1">' + label + '</div>' +
+                '<div class="text-[#303133] break-all">' + value + '</div>' +
+                '</div>';
+        }
+
+        function drawerField(label, value, extraCls) {
+            return '<div class="flex ' + (extraCls || '') + '">' +
+                '<span class="text-[#909399] w-[80px] shrink-0">' + label + '：</span>' +
+                '<span class="text-[#303133] flex-1 break-all">' + value + '</span>' +
+                '</div>';
+        }
+
+        function getStatusClass(status) {
+            return {
+                '待审核': 'text-orange-600',
+                '已通过': 'text-green-600',
+                '已撤回': 'text-red-500',
+                '已退回': 'text-red-500'
+            }[status] || 'text-[#606266]';
+        }
+
+        function buildContractSummary(d) {
+            return '<div class="flex items-start justify-between gap-6">' +
+                    '<div class="flex items-center gap-3 min-w-0">' +
+                        '<div class="w-9 h-9 rounded-full bg-[#eaf3ff] flex items-center justify-center shrink-0">' +
+                            '<i class="fa-solid fa-file-signature text-[#1c7ffd] text-[16px]"></i>' +
+                        '</div>' +
+                        '<div class="min-w-0">' +
+                            '<div class="text-[16px] font-bold text-[#303133] leading-6 truncate">' + (d.product || d.name || '—') + '</div>' +
+                            '<div class="text-[13px] text-[#909399] mt-1 truncate">数据需方：' + (d.partner || '—') + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="text-right shrink-0">' +
+                        '<div class="text-[13px] ' + getStatusClass(d.status) + ' flex items-center justify-end gap-1.5">' +
+                            '<i class="fa-solid fa-circle text-[7px]"></i>' + (d.status || '—') +
+                        '</div>' +
+                        '<div class="text-[13px] text-[#909399] mt-2">创建时间：' + (d.applyTime || '—') + '</div>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function buildContractBasic(d) {
+            const publicCls = d.isPublic === '允许公示' ? 'text-green-600' : 'text-[#909399]';
+            return '<div class="text-[14px] font-bold text-[#303133] mb-3">合同信息</div>' +
+                '<div class="bg-[#fafafa] border border-gray-100 rounded p-5 grid grid-cols-2 gap-y-5 gap-x-8 text-[13px]">' +
+                    drawerField('订单编号', d.order || '—') +
+                    drawerField('产品名称', d.product || '—') +
+                    drawerField('数据需方', d.partner || '—') +
+                    drawerField('是否允许公示', '<span class="' + publicCls + '">' + (d.isPublic === '允许公示' ? '是' : '否') + '</span>') +
+                    drawerField('订单日期', d.orderDate || '—') +
+                    drawerField('创建时间', d.applyTime || '—') +
+                    drawerField('合同文件', '<span class="text-[#1c7ffd]">' + (d.contractFile || '合同扫描件.pdf') + '</span>', 'col-span-2') +
+                    drawerField('其他文件', d.otherFile || '—', 'col-span-2') +
+                    drawerField('备注', d.remark || '—', 'col-span-2') +
+                '</div>';
+        }
+
+        function buildContractAudit(d) {
+            const records = d.records || [];
+            if (!records.length) {
+                return '<div class="text-[#909399] text-[13px]">暂无审批记录</div>';
+            }
+            return records.map(function (r, index) {
+                const style = CONTRACT_RECORD_STYLE[r.type] || CONTRACT_RECORD_STYLE.submit;
+                const isLast = index === records.length - 1;
+                return '<div class="flex gap-3">' +
+                    '<div class="flex flex-col items-center shrink-0">' +
+                    '<div class="w-7 h-7 rounded-full ' + style.cls + ' flex items-center justify-center text-[12px]">' +
+                    '<i class="fa-solid ' + style.icon + '"></i>' +
+                    '</div>' +
+                    (isLast ? '' : '<div class="w-px flex-1 bg-gray-200 my-1"></div>') +
+                    '</div>' +
+                    '<div class="flex-1 ' + (isLast ? 'pb-0' : 'pb-5') + ' min-w-0">' +
+                    '<div class="flex items-center justify-between gap-3 mb-1">' +
+                    '<span class="text-[#303133] font-medium text-[13px]">' + r.role + '</span>' +
+                    '<span class="text-[#909399] text-[12px] shrink-0">' + r.time + '</span>' +
+                    '</div>' +
+                    '<div class="text-[#606266] text-[13px]">' + r.text + '</div>' +
+                    '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        function switchDrawerTab(tab) {
+            const basicTab = document.getElementById('drawerTabBasic');
+            const auditTab = document.getElementById('drawerTabAudit');
+            const basicPane = document.getElementById('drawerBasic');
+            const auditPane = document.getElementById('drawerAudit');
+            const activeCls = 'py-3 text-[14px] text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium cursor-pointer';
+            const normalCls = 'py-3 text-[14px] text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors';
+            basicTab.className = tab === 'basic' ? activeCls : normalCls;
+            auditTab.className = tab === 'audit' ? activeCls : normalCls;
+            basicPane.classList.toggle('hidden', tab !== 'basic');
+            auditPane.classList.toggle('hidden', tab !== 'audit');
+        }
+
+        function openContractDrawer(id) {
+            const row = document.querySelector('#contractTableBody tr[data-id="' + id + '"]');
+            const data = Object.assign({}, contractDrawerData[id] || {});
+            if (row) {
+                data.order = row.dataset.order || data.order;
+                data.product = row.dataset.name || data.product;
+                data.partner = row.dataset.partner || data.partner;
+                data.domain = row.dataset.domain || data.domain;
+                data.form = row.dataset.form || data.form;
+                data.isPublic = row.dataset.public || data.isPublic;
+                data.orderDate = row.dataset.orderdate || data.orderDate;
+                data.applyTime = row.dataset.createtime || data.applyTime;
+                data.contractFile = row.dataset.file || data.contractFile;
+                data.otherFile = row.dataset.otherfile || '';
+                data.remark = row.dataset.remark || '';
+                data.status = row.dataset.status || data.status;
+            }
+            if (!data.name) data.name = data.product;
+            if (!data.product) data.product = data.name;
+            if (!data.order && !data.product) return;
+            document.getElementById('contractDrawerSummary').innerHTML = buildContractSummary(data);
+            document.getElementById('drawerBasic').innerHTML = buildContractBasic(data);
+            document.getElementById('drawerAudit').innerHTML = buildContractAudit(data);
+            switchDrawerTab('basic');
+
+            const overlay = document.getElementById('contractDrawerOverlay');
+            const drawer = document.getElementById('contractDrawer');
+            overlay.classList.remove('hidden');
+            setTimeout(function () {
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeContractDrawer() {
+            const overlay = document.getElementById('contractDrawerOverlay');
+            const drawer = document.getElementById('contractDrawer');
+            drawer.classList.add('translate-x-full');
+            setTimeout(function () {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            const overlay = document.getElementById('contractDrawerOverlay');
+            if (overlay && !overlay.classList.contains('hidden')) closeContractDrawer();
+        });
+
+        document.addEventListener('click', function (e) {
+            const statusPanel = document.getElementById('statusFilter');
+            if (statusPanel && !statusPanel.classList.contains('hidden') && !statusPanel.contains(e.target) && !e.target.closest('#statusFilter') && !e.target.classList.contains('fa-filter')) {
+                statusPanel.classList.add('hidden');
+            }
+            const publicPanel = document.getElementById('publicFilter');
+            if (publicPanel && !publicPanel.classList.contains('hidden') && !publicPanel.contains(e.target) && !e.target.closest('#publicFilter') && !e.target.classList.contains('fa-filter')) {
+                publicPanel.classList.add('hidden');
+            }
+        });
+
+        applyFilter();
+    </script>
+</body>
+</html>

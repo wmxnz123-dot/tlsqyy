@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 已授权数据</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261214"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-[14px]">
+                <span>数据资源中心</span>
+                <span class="mx-2">/</span>
+                <span>数据授权</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-[#303133]">已授权数据</span>
+            </div>
+
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
+                    <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[100px] text-right">资源名称：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[100px] text-right">资源类型：</label>
+                            <select class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] bg-white">
+                                <option value="">全部</option>
+                                <option value="api">接口</option>
+                                <option value="table">库表</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[100px] text-right">资源所属方：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[100px] text-right">资源申请方：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right"></i> 重置
+                            </button>
+                            <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
+                                <i class="fa-solid fa-magnifying-glass"></i> 查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-[#303133]">已授权数据列表</h3>
+                        <div class="flex gap-3 text-gray-400">
+                            <i class="fa-solid fa-rotate-right cursor-pointer hover:text-[#1c7ffd]"></i>
+                            <i class="fa-solid fa-gear cursor-pointer hover:text-[#1c7ffd]"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-x-auto">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4">资源名称</th>
+                                    <th class="py-3 px-4">资源类型</th>
+                                    <th class="py-3 px-4">资源所属方</th>
+                                    <th class="py-3 px-4">资源申请方</th>
+                                    <th class="py-3 px-4 relative">
+                                        <div class="flex items-center gap-1">
+                                            <span>状态</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer" onclick="toggleColumnFilter('statusFilter', event)"></i>
+                                        </div>
+                                        <div id="statusFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[160px]">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]">
+                                                    <input type="checkbox" class="w-3.5 h-3.5"> 已授权
+                                                </label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]">
+                                                    <input type="checkbox" class="w-3.5 h-3.5"> 已取消
+                                                </label>
+                                            </div>
+                                            <div class="flex justify-end gap-2">
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('statusFilter')">确定</button>
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('statusFilter')">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="py-3 px-4">更新时间<i class="fa-solid fa-sort text-gray-300 ml-1"></i></th>
+                                    <th class="py-3 px-4 w-36">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">1</td>
+                                    <td class="py-4 px-4">企业基础信息查询服务</td>
+                                    <td class="py-4 px-4">接口</td>
+                                    <td class="py-4 px-4">山东省数据管理局</td>
+                                    <td class="py-4 px-4">山东亿云信息技术有限公司</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle text-[8px] text-green-500"></i>
+                                            <span>已授权</span>
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4">2024-01-15 10:30:00</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline mr-3" onclick="openResourceDetail(0)">查看</a>
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="showConfirm('确定取消吗？取消后将不可恢复'); return false;">取消</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">2</td>
+                                    <td class="py-4 px-4">社保信息查询服务</td>
+                                    <td class="py-4 px-4">库表</td>
+                                    <td class="py-4 px-4">山东省人社厅</td>
+                                    <td class="py-4 px-4">济南市科技局</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle text-[8px] text-[#f56c6c]"></i>
+                                            <span>已取消</span>
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4">2024-01-20 09:15:00</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline mr-3" onclick="openResourceDetail(1)">查看</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">3</td>
+                                    <td class="py-4 px-4">医疗健康数据查询服务</td>
+                                    <td class="py-4 px-4">接口</td>
+                                    <td class="py-4 px-4">山东亿云信息技术有限公司</td>
+                                    <td class="py-4 px-4">济南市卫健委</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle text-[8px] text-green-500"></i>
+                                            <span>已授权</span>
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4">2024-01-22 16:45:00</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline mr-3" onclick="openResourceDetail(2)">查看</a>
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="showConfirm('确定取消吗？取消后将不可恢复'); return false;">取消</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4">4</td>
+                                    <td class="py-4 px-4">房产登记信息查询服务</td>
+                                    <td class="py-4 px-4">库表</td>
+                                    <td class="py-4 px-4">青岛市政务服务中心</td>
+                                    <td class="py-4 px-4">青岛市房管局</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle text-[8px] text-green-500"></i>
+                                            <span>已授权</span>
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4">2024-01-25 11:00:00</td>
+                                    <td class="py-4 px-4">
+                                        <a href="#" class="text-[#1c7ffd] hover:underline mr-3" onclick="openResourceDetail(3)">查看</a>
+                                        <a href="#" class="text-[#1c7ffd] hover:underline" onclick="showConfirm('确定取消吗？取消后将不可恢复'); return false;">取消</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 4 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="drawerOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-40 hidden transition-opacity" onclick="closeResourceDetail()"></div>
+            <div id="resourceDetailDrawer" class="fixed top-0 right-0 h-full w-[800px] bg-[#f5f7fa] z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+                <div class="h-14 bg-white border-b border-gray-100 flex items-center justify-between px-6 shrink-0">
+                    <span class="font-medium text-[#303133]">资源详情</span>
+                    <button onclick="closeResourceDetail()" class="text-gray-400 hover:text-[#1c7ffd] transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6 bg-[#f5f7fa]">
+                    <!-- 标题区域 -->
+                    <div class="bg-white rounded-lg p-6 shadow-sm mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-50 text-[#1c7ffd] rounded-full flex items-center justify-center text-xl shrink-0">
+                                <i id="resDrawerIcon" class="fa-solid fa-database"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div id="resDrawerTitle" class="text-[18px] font-bold text-[#303133] mb-1"></div>
+                                <div class="flex items-center gap-6 text-[13px] text-[#909399] mt-1">
+                                    <span id="resDrawerOwner">资源所属方：--</span>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div id="resDrawerStatus" class="flex items-center gap-1.5 text-[13px] mb-1"></div>
+                                <div id="resDrawerUpdateTime" class="text-[#909399] text-[13px]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <div class="flex border-b border-gray-100 px-6">
+                            <div id="res-drawer-tab-basic" class="py-3 px-2 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium mr-8 cursor-pointer text-[14px]" onclick="switchResDrawerTab('basic')">基本信息</div>
+                            <div id="res-drawer-tab-sample" class="py-3 px-2 text-[#606266] hover:text-[#1c7ffd] mr-8 cursor-pointer transition-colors text-[14px]" onclick="switchResDrawerTab('sample')">样例数据</div>
+                            <div id="res-drawer-tab-apply" class="py-3 px-2 text-[#606266] hover:text-[#1c7ffd] mr-8 cursor-pointer transition-colors text-[14px]" onclick="switchResDrawerTab('apply')">申请信息</div>
+                        </div>
+
+                        <div id="res-drawer-content-basic" class="p-6">
+                            <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-6 leading-none">基本信息</h3>
+                            <div id="resDrawerBasicInfo" class="grid grid-cols-2 gap-y-6 gap-x-12 text-[13px] pl-4"></div>
+                            <div id="resDrawerExtInfo" class="mt-8"></div>
+                        </div>
+
+                        <div id="res-drawer-content-sample" class="p-6 hidden border-t border-gray-100">
+                            <div id="resDrawerSampleContent"></div>
+                        </div>
+
+                        <div id="res-drawer-content-apply" class="p-6 hidden border-t border-gray-100">
+                            <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-6 leading-none">申请信息</h3>
+                            <div id="resDrawerApplyInfo" class="grid grid-cols-2 gap-y-6 gap-x-12 text-[13px] pl-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                const resourceDetailList = [
+                    {
+                        title: '企业基础信息查询服务',
+                        owner: '山东省数据管理局',
+                        status: '已授权',
+                        statusColor: { dot: 'bg-[#1c7ffd]', text: 'text-[#1c7ffd]' },
+                        updateTime: '2024-01-15 10:30:00',
+                        type: '接口',
+                        basicInfo: [
+                            ['资源名称', '企业基础信息查询服务'],
+                            ['资源类型', '接口'],
+                            ['数据所属方', '山东省数据管理局'],
+                            ['是否公开', '是'],
+                            ['数据更新周期', '每周']
+                        ],
+                        apiInfo: {
+                            url: 'http://api.example.com/enterprise',
+                            requestType: 'GET',
+                            description: '企业基础信息查询',
+                            requestParams: [
+                                { serial: 1, name: 'creditCode', desc: '统一社会信用代码' }
+                            ],
+                            returnParams: [
+                                { serial: 1, name: 'enterpriseName', desc: '企业名称' },
+                                { serial: 2, name: 'legalRepresentative', desc: '法定代表人' }
+                            ],
+                            errorCodes: [
+                                { serial: 1, code: '400', desc: '参数错误' },
+                                { serial: 2, code: '500', desc: '系统错误' }
+                            ]
+                        },
+                        sampleData: '{\n  "creditCode": "91370100MA1234567X",\n  "enterpriseName": "山东数据科技有限公司",\n  "legalRepresentative": "张三",\n  "registeredAddress": "山东省济南市高新区"\n}',
+                        applyInfo: [
+                            ['调用频次（平均）（次/天）', '1200次/小时'],
+                            ['调用频次（峰值）（次/天）', '3500次/小时'],
+                            ['申请时间', '2024-01-10 09:00:00'],
+                            ['下载附件', '<a href="#" class="text-[#1c7ffd] hover:underline">点击下载</a>']
+                        ]
+                    },
+                    {
+                        title: '社保信息查询服务',
+                        owner: '山东省人社厅',
+                        status: '已取消',
+                        statusColor: { dot: 'bg-[#f56c6c]', text: 'text-[#f56c6c]' },
+                        updateTime: '2024-01-20 09:15:00',
+                        type: '库表',
+                        basicInfo: [
+                            ['资源名称', '社保信息查询服务'],
+                            ['资源类型', '库表'],
+                            ['数据所属方', '山东省人社厅'],
+                            ['是否公开', '否'],
+                            ['数据更新周期', '每月']
+                        ],
+                        tableInfo: {
+                            dataSourceName: '社保数据源01',
+                            tableName: 'social_insurance.employee_info',
+                            tableFields: [
+                                { serial: 1, name: 'id', type: 'bigint', desc: '主键ID' },
+                                { serial: 2, name: 'name', type: 'varchar(64)', desc: '姓名' },
+                                { serial: 3, name: 'id_card', type: 'varchar(18)', desc: '身份证号' },
+                                { serial: 4, name: 'insurance_type', type: 'varchar(32)', desc: '保险类型' }
+                            ]
+                        },
+                        sampleData: 'id,name,id_card,insurance_type\n1,张三,370101199001011234,养老保险\n2,李四,370101199002021234,医疗保险',
+                        applyInfo: [
+                            ['字段名称', 'id, name, id_card, insurance_type'],
+                            ['申请时间', '2024-01-15 14:30:00'],
+                            ['下载附件', '<a href="#" class="text-[#1c7ffd] hover:underline">点击下载</a>']
+                        ]
+                    },
+                    {
+                        title: '医疗健康数据查询服务',
+                        owner: '山东亿云信息技术有限公司',
+                        status: '已授权',
+                        statusColor: { dot: 'bg-[#1c7ffd]', text: 'text-[#1c7ffd]' },
+                        updateTime: '2024-01-22 16:45:00',
+                        type: '接口',
+                        basicInfo: [
+                            ['资源名称', '医疗健康数据查询服务'],
+                            ['资源类型', '接口'],
+                            ['数据所属方', '山东亿云信息技术有限公司'],
+                            ['是否公开', '否'],
+                            ['数据更新周期', '每天']
+                        ],
+                        apiInfo: {
+                            url: 'http://api.example.com/health',
+                            requestType: 'POST',
+                            description: '医疗健康数据查询',
+                            requestParams: [
+                                { serial: 1, name: 'idCard', desc: '身份证号' }
+                            ],
+                            returnParams: [
+                                { serial: 1, name: 'hospitalRecords', desc: '就诊记录' },
+                                { serial: 2, name: 'medicalHistory', desc: '病史信息' }
+                            ],
+                            errorCodes: [
+                                { serial: 1, code: '400', desc: '参数错误' }
+                            ]
+                        },
+                        sampleData: '{\n  "idCard": "370101199001011234",\n  "hospitalRecords": [{"date": "2024-01-01", "hospital": "省立医院"}],\n  "medicalHistory": ["高血压"]\n}',
+                        applyInfo: [
+                            ['申请时间', '2024-01-18 10:00:00'],
+                            ['调用频次（平均）（次/天）', '800次/小时'],
+                            ['调用频次（峰值）（次/天）', '2000次/小时'],
+                            ['下载附件', '<a href="#" class="text-[#1c7ffd] hover:underline">点击下载</a>']
+                        ]
+                    },
+                    {
+                        title: '房产登记信息查询服务',
+                        owner: '青岛市政务服务中心',
+                        status: '已授权',
+                        statusColor: { dot: 'bg-[#1c7ffd]', text: 'text-[#1c7ffd]' },
+                        updateTime: '2024-01-25 11:00:00',
+                        type: '库表',
+                        basicInfo: [
+                            ['资源名称', '房产登记信息查询服务'],
+                            ['资源类型', '库表'],
+                            ['数据所属方', '青岛市政务服务中心'],
+                            ['是否公开', '是'],
+                            ['数据更新周期', '每季度']
+                        ],
+                        tableInfo: {
+                            dataSourceName: '房产数据源01',
+                            tableName: 'property.estate_info',
+                            tableFields: [
+                                { serial: 1, name: 'property_id', type: 'varchar(32)', desc: '房产编号' },
+                                { serial: 2, name: 'owner_name', type: 'varchar(64)', desc: '产权人姓名' },
+                                { serial: 3, name: 'address', type: 'varchar(256)', desc: '房产地址' },
+                                { serial: 4, name: 'area', type: 'decimal(10,2)', desc: '面积(m²)' }
+                            ]
+                        },
+                        sampleData: 'property_id,owner_name,address,area\nA001,张三,济南市历下区xxx路1号,120.50\nA002,李四,济南市市中区yyy路2号,89.30',
+                        applyInfo: [
+                            ['申请时间', '2024-01-20 09:30:00'],
+                            ['字段名称', 'property_id, owner_name, address, area'],
+                            ['下载附件', '<a href="#" class="text-[#1c7ffd] hover:underline">点击下载</a>']
+                        ]
+                    }
+                ];
+
+                function renderCsvTable(csvText) {
+                    const lines = csvText.trim().split('\n');
+                    if (lines.length === 0) return '';
+                    const headers = lines[0].split(',');
+                    const rows = lines.slice(1);
+                    return `
+                        <div class="bg-white border border-gray-200 rounded overflow-hidden">
+                            <table class="w-full text-[13px] text-[#606266]">
+                                <thead class="bg-[#f8f8f9] text-[#909399] font-medium">
+                                    <tr>
+                                        <th class="py-2 px-3 text-left w-12">序号</th>
+                                        ${headers.map(h => `<th class="py-2 px-3 text-left">${h}</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    ${rows.map((row, idx) => {
+                                        const cols = row.split(',');
+                                        return `<tr class="hover:bg-gray-50">
+                                            <td class="py-3 px-3">${idx + 1}</td>
+                                            ${cols.map(c => `<td class="py-3 px-3">${c}</td>`).join('')}
+                                        </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                function openResourceDetail(index) {
+                    const data = resourceDetailList[index];
+                    const isApi = data.type === '接口';
+
+                    // 图标
+                    document.getElementById('resDrawerIcon').className = isApi ? 'fa-solid fa-link' : 'fa-solid fa-database';
+
+                    // 标题
+                    document.getElementById('resDrawerTitle').textContent = data.title;
+
+                    // 资源所属方
+                    document.getElementById('resDrawerOwner').textContent = '资源所属方：' + data.owner;
+
+                    // 状态
+                    const sc = data.statusColor;
+                    document.getElementById('resDrawerStatus').innerHTML = `<span class="w-2 h-2 rounded-full ${sc.dot}"></span><span class="${sc.text}">${data.status}</span>`;
+
+                    // 更新时间
+                    document.getElementById('resDrawerUpdateTime').textContent = '更新时间：' + data.updateTime;
+
+                    // 基本信息
+                    const basicFields = ['资源名称', '资源类型', '数据所属方', '是否公开', '数据更新周期'];
+                    document.getElementById('resDrawerBasicInfo').innerHTML = data.basicInfo
+                        .filter(([label]) => basicFields.includes(label))
+                        .map(([label, value]) => `
+                            <div class="flex">
+                                <span class="text-[#909399] w-28 text-right pr-4">${label}</span>
+                                <span class="text-[#303133] flex-1">${value}</span>
+                            </div>
+                        `).join('');
+
+                    // 扩展信息
+                    if (isApi && data.apiInfo) {
+                        const api = data.apiInfo;
+                        document.getElementById('resDrawerExtInfo').innerHTML = `
+                            <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-6 leading-none">接口信息</h3>
+                            <div class="text-[13px] text-[#606266] space-y-4 pl-4">
+                                <div class="grid grid-cols-2 gap-y-4">
+                                    <div><span class="text-[#909399]">接口URL：</span><span class="text-[#303133]">${api.url}</span></div>
+                                    <div><span class="text-[#909399]">请求类型：</span><span class="text-[#303133]">${api.requestType}</span></div>
+                                </div>
+                                <div><span class="text-[#909399]">接口描述：</span><span class="text-[#303133]">${api.description}</span></div>
+                                <div class="mt-4">
+                                    <h4 class="font-bold text-[#303133] mb-3">请求参数</h4>
+                                    <div class="bg-[#f8f8f9] rounded overflow-hidden">
+                                        <table class="w-full text-[13px]">
+                                            <thead class="bg-[#f0f0f0]">
+                                                <tr><th class="py-2 px-4 text-left font-medium text-[#909399]">序号</th><th class="py-2 px-4 text-left font-medium text-[#909399]">名称</th><th class="py-2 px-4 text-left font-medium text-[#909399]">描述</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                ${api.requestParams.map(p => `<tr class="border-t border-gray-200"><td class="py-3 px-4">${p.serial}</td><td class="py-3 px-4">${p.name}</td><td class="py-3 px-4">${p.desc}</td></tr>`).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#303133] mb-3">返回参数</h4>
+                                    <div class="bg-[#f8f8f9] rounded overflow-hidden">
+                                        <table class="w-full text-[13px]">
+                                            <thead class="bg-[#f0f0f0]">
+                                                <tr><th class="py-2 px-4 text-left font-medium text-[#909399]">序号</th><th class="py-2 px-4 text-left font-medium text-[#909399]">名称</th><th class="py-2 px-4 text-left font-medium text-[#909399]">描述</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                ${api.returnParams.map(p => `<tr class="border-t border-gray-200"><td class="py-3 px-4">${p.serial}</td><td class="py-3 px-4">${p.name}</td><td class="py-3 px-4">${p.desc}</td></tr>`).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#303133] mb-3">错误代码</h4>
+                                    <div class="bg-[#f8f8f9] rounded overflow-hidden">
+                                        <table class="w-full text-[13px]">
+                                            <thead class="bg-[#f0f0f0]">
+                                                <tr><th class="py-2 px-4 text-left font-medium text-[#909399]">序号</th><th class="py-2 px-4 text-left font-medium text-[#909399]">错误代码</th><th class="py-2 px-4 text-left font-medium text-[#909399]">参数描述</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                ${api.errorCodes.map(p => `<tr class="border-t border-gray-200"><td class="py-3 px-4">${p.serial}</td><td class="py-3 px-4">${p.code}</td><td class="py-3 px-4">${p.desc}</td></tr>`).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (data.tableInfo) {
+                        const table = data.tableInfo;
+                        document.getElementById('resDrawerExtInfo').innerHTML = `
+                            <h3 class="font-bold border-l-2 border-[#1c7ffd] pl-2 text-[#303133] text-[15px] mb-6 leading-none">库表信息</h3>
+                            <div class="text-[13px] text-[#606266] space-y-4 pl-4">
+                                <div class="grid grid-cols-2 gap-y-4">
+                                    <div><span class="text-[#909399]">数据源名称：</span><span class="text-[#303133]">${table.dataSourceName}</span></div>
+                                    <div><span class="text-[#909399]">数据表名称：</span><span class="text-[#303133]">${table.tableName}</span></div>
+                                </div>
+                                <div class="mt-4">
+                                    <h4 class="font-bold text-[#303133] mb-3">表字段列表</h4>
+                                    <div class="bg-[#f8f8f9] rounded overflow-hidden">
+                                        <table class="w-full text-[13px]">
+                                            <thead class="bg-[#f0f0f0]">
+                                                <tr><th class="py-2 px-4 text-left font-medium text-[#909399]">序号</th><th class="py-2 px-4 text-left font-medium text-[#909399]">字段名称</th><th class="py-2 px-4 text-left font-medium text-[#909399]">字段类型</th><th class="py-2 px-4 text-left font-medium text-[#909399]">字段描述</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                ${table.tableFields.map(f => `<tr class="border-t border-gray-200"><td class="py-3 px-4">${f.serial}</td><td class="py-3 px-4">${f.name}</td><td class="py-3 px-4">${f.type}</td><td class="py-3 px-4">${f.desc}</td></tr>`).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // 样例数据
+                    if (isApi) {
+                        document.getElementById('resDrawerSampleContent').innerHTML = `<pre class="bg-[#f8f8f9] border border-gray-200 rounded-lg p-4 text-[13px] leading-6 text-[#606266] overflow-x-auto whitespace-pre-wrap">${data.sampleData}</pre>`;
+                    } else {
+                        document.getElementById('resDrawerSampleContent').innerHTML = renderCsvTable(data.sampleData);
+                    }
+
+                    // 申请信息
+                    document.getElementById('resDrawerApplyInfo').innerHTML = data.applyInfo
+                        .map(([label, value]) => `
+                            <div class="flex">
+                                <span class="text-[#909399] w-36 text-right pr-4">${label}</span>
+                                <span class="text-[#303133] flex-1">${value}</span>
+                            </div>
+                        `).join('');
+
+                    // 默认显示基本信息tab
+                    switchResDrawerTab('basic');
+
+                    // 打开抽屉
+                    const overlay = document.getElementById('drawerOverlay');
+                    const drawer = document.getElementById('resourceDetailDrawer');
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => {
+                        drawer.classList.remove('translate-x-full');
+                    }, 10);
+                }
+
+                function closeResourceDetail() {
+                    const overlay = document.getElementById('drawerOverlay');
+                    const drawer = document.getElementById('resourceDetailDrawer');
+                    drawer.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                    }, 300);
+                }
+
+                function switchResDrawerTab(tabName) {
+                    const tabs = {
+                        'basic': document.getElementById('res-drawer-tab-basic'),
+                        'sample': document.getElementById('res-drawer-tab-sample'),
+                        'apply': document.getElementById('res-drawer-tab-apply')
+                    };
+                    const contents = {
+                        'basic': document.getElementById('res-drawer-content-basic'),
+                        'sample': document.getElementById('res-drawer-content-sample'),
+                        'apply': document.getElementById('res-drawer-content-apply')
+                    };
+
+                    for (let key in tabs) {
+                        tabs[key].className = 'py-3 px-2 text-[#606266] hover:text-[#1c7ffd] mr-8 cursor-pointer transition-colors text-[14px]';
+                        contents[key].classList.add('hidden');
+                    }
+
+                    tabs[tabName].className = 'py-3 px-2 text-[#1c7ffd] border-b-2 border-[#1c7ffd] font-medium mr-8 cursor-pointer text-[14px]';
+                    contents[tabName].classList.remove('hidden');
+                }
+            </script>
+
+            <script>
+                function toggleColumnFilter(id, event) {
+                    event.stopPropagation();
+                    const el = document.getElementById(id);
+                    document.querySelectorAll('[id$="Filter"]').forEach(f => {
+                        if (f.id !== id) f.classList.add('hidden');
+                    });
+                    el.classList.toggle('hidden');
+                }
+                function closeColumnFilter(id) {
+                    document.getElementById(id).classList.add('hidden');
+                }
+            </script>
+
+            <!-- 操作确认弹窗 -->
+            <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-30 z-[70] hidden flex items-center justify-center">
+                <div class="bg-white rounded-lg shadow-2xl w-[420px] overflow-hidden">
+                    <div class="px-6 py-5 flex items-center gap-3 border-b border-gray-100">
+                        <i class="fa-solid fa-circle-question text-orange-500 text-2xl"></i>
+                        <span id="confirmMessage" class="text-[#303133] text-[15px]"></span>
+                    </div>
+                    <div class="px-6 py-4 flex justify-end gap-3 bg-white">
+                        <button class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-sm" onclick="closeConfirm()">取 消</button>
+                        <button class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm" id="confirmOkBtn">确 定</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作提示弹窗 -->
+            <div id="alertModal" class="fixed inset-0 bg-black bg-opacity-30 z-[70] hidden flex items-center justify-center">
+                <div class="bg-white rounded-lg shadow-2xl w-[400px] overflow-hidden">
+                    <div class="px-6 py-5 flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-green-500 text-2xl"></i>
+                        <span id="alertMessage" class="text-[#303133] text-[15px]"></span>
+                    </div>
+                    <div class="px-6 py-4 flex justify-end gap-3 bg-white border-t border-gray-100">
+                        <button class="px-5 h-8 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-sm" onclick="closeAlert()">确 定</button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function showConfirm(message, onOk) {
+                    document.getElementById('confirmMessage').textContent = message;
+                    document.getElementById('confirmOkBtn').onclick = function() {
+                        closeConfirm();
+                        if (onOk) onOk();
+                    };
+                    document.getElementById('confirmModal').classList.remove('hidden');
+                }
+
+                function closeConfirm() {
+                    document.getElementById('confirmModal').classList.add('hidden');
+                }
+
+                function showAlert(message) {
+                    document.getElementById('alertMessage').textContent = message;
+                    document.getElementById('alertModal').classList.remove('hidden');
+                }
+
+                function closeAlert() {
+                    document.getElementById('alertModal').classList.add('hidden');
+                }
+            </script>
+        </main>
+    </div>
+</body>
+</html>

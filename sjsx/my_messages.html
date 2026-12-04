@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铜陵授权运营平台 - 我的消息</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <a class="flex items-center gap-2 text-white" href="../index.html" title="返回门户">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">铜陵授权运营平台</span>
+        </a>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href=\'my_messages.html\'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+<!-- 左侧导航 -->
+<aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+    <div id="developer-side-nav" class="py-4"></div>
+</aside>
+
+<script src="./developer_nav.js?v=20261214"></script>
+
+<!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative bg-[#f0f2f5]">
+<div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <!-- 面包屑 -->
+            <div class="h-[52px] flex items-center px-6 text-[#606266] shrink-0 bg-white border-b border-gray-100 text-sm">
+                <span>消息中心</span>
+                <span class="mx-2">/</span>
+                <span class="text-[#303133] font-medium">我的消息</span>
+            </div>
+
+            <!-- 选项卡 -->
+            <div class="bg-white px-6 border-b border-gray-200 shrink-0">
+                <div class="flex gap-8">
+                    <div class="py-4 text-[#1c7ffd] font-medium border-b-2 border-[#1c7ffd] cursor-pointer">未读消息</div>
+                    <div class="py-4 text-[#606266] hover:text-[#1c7ffd] cursor-pointer transition-colors">历史消息</div>
+                </div>
+            </div>
+
+            <!-- 核心内容容器 -->
+            <div class="flex-1 p-6 flex flex-col overflow-y-auto">
+                <!-- 列表区 -->
+                <div class="bg-white rounded shadow-sm p-5 flex-1 border border-gray-100 flex flex-col">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-[16px] font-bold text-[#303133]">未读消息列表</h3>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-rotate-right text-gray-400 hover:text-[#1c7ffd] cursor-pointer ml-2"></i>
+                            <i class="fa-solid fa-arrows-up-down text-gray-400 hover:text-[#1c7ffd] cursor-pointer"></i>
+                            <i class="fa-solid fa-gear text-gray-400 hover:text-[#1c7ffd] cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- 表格 -->
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left text-[13px] text-[#606266]">
+                            <thead class="bg-[#f8f8f9] text-[#909399] font-medium border-b border-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 w-12 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></th>
+                                    <th class="py-3 px-4 w-16">序号</th>
+                                    <th class="py-3 px-4">消息</th>
+                                    <th class="py-3 px-4 w-32">审批结果</th>
+                                    <th class="py-3 px-4 w-48">发送时间 <i class="fa-solid fa-sort text-gray-300 ml-1"></i></th>
+                                    <th class="py-3 px-4 w-24">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></td>
+                                    <td class="py-4 px-4">1</td>
+                                    <td class="py-4 px-4">【进度消息】您申请的【zhou模型测试_0310001】模型注册审核已完成！</td>
+                                    <td class="py-4 px-4">已完成</td>
+                                    <td class="py-4 px-4">2026-03-10 18:15:27</td>
+                                    <td class="py-4 px-4 text-[#1c7ffd]">
+                                        <a href="#" class="hover:underline">确认</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></td>
+                                    <td class="py-4 px-4">2</td>
+                                    <td class="py-4 px-4">【进度消息】您申请的【306001】能力封装审核已退回！</td>
+                                    <td class="py-4 px-4">已退回</td>
+                                    <td class="py-4 px-4">2026-03-09 15:29:17</td>
+                                    <td class="py-4 px-4 text-[#1c7ffd]">
+                                        <a href="#" class="hover:underline">确认</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></td>
+                                    <td class="py-4 px-4">3</td>
+                                    <td class="py-4 px-4">【进度消息】您申请的【模型名称：306002】模型注册审核已完成！</td>
+                                    <td class="py-4 px-4">已完成</td>
+                                    <td class="py-4 px-4">2026-03-06 13:56:29</td>
+                                    <td class="py-4 px-4 text-[#1c7ffd]">
+                                        <a href="#" class="hover:underline">确认</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></td>
+                                    <td class="py-4 px-4">4</td>
+                                    <td class="py-4 px-4">【进度消息】您申请的【蚂蚁密算隐私计算平台模型_20260126_001】能力封装审核已退回！</td>
+                                    <td class="py-4 px-4">已退回</td>
+                                    <td class="py-4 px-4">2026-03-06 13:37:10</td>
+                                    <td class="py-4 px-4 text-[#1c7ffd]">
+                                        <a href="#" class="hover:underline">确认</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></td>
+                                    <td class="py-4 px-4">5</td>
+                                    <td class="py-4 px-4">【进度消息】您申请的【模型名称:306-001】模型注册审核已完成！</td>
+                                    <td class="py-4 px-4">已完成</td>
+                                    <td class="py-4 px-4">2026-03-06 11:22:22</td>
+                                    <td class="py-4 px-4 text-[#1c7ffd]">
+                                        <a href="#" class="hover:underline">确认</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="py-4 px-4 text-center"><input type="checkbox" class="w-3.5 h-3.5 text-[#1c7ffd] border-gray-300 rounded focus:ring-[#1c7ffd] cursor-pointer"></td>
+                                    <td class="py-4 px-4">6</td>
+                                    <td class="py-4 px-4">【进度消息】您申请的【模型名称305002】模型注册审核已驳回！</td>
+                                    <td class="py-4 px-4">已驳回</td>
+                                    <td class="py-4 px-4">2026-03-06 11:09:12</td>
+                                    <td class="py-4 px-4 text-[#1c7ffd]">
+                                        <a href="#" class="hover:underline">确认</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- 分页 -->
+                    <div class="flex justify-end items-center mt-4 text-[#606266] text-sm">
+                        <span class="mr-4">共 5 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#1c7ffd] rounded text-[#1c7ffd] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
