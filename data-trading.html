@@ -52,7 +52,7 @@
         <div class="results-toolbar trade-toolbar"><span>已签约交易</span><span class="result-count">共 <b id="tradeCount">10</b> 笔</span></div>
         <div class="trade-table-wrap">
           <table class="trade-table">
-            <thead><tr><th>序号</th><th>订单编号</th><th>产品名称</th><th>数据需方</th><th>应用领域</th><th>交付形式</th><th>签署日期</th></tr></thead>
+            <thead><tr><th>序号</th><th>订单编号</th><th>产品名称</th><th>数据需方</th><th>应用领域</th><th>签署日期</th></tr></thead>
             <tbody id="tradeBody"></tbody>
           </table>
           <div class="empty" id="tradeEmpty" hidden>暂未找到符合条件的交易信息，请调整筛选条件。</div>
@@ -64,16 +64,16 @@
   <footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><strong>汶上区域基础设施门户</strong><span>WENSHANG REGIONAL INFRASTRUCTURE PORTAL</span></div><div class="footer-links"><a href="data-resources.html">数据资源</a><a href="data-products.html">数据产品</a><a href="supply-demand.html">需求大厅</a><a href="news.html">政策资讯</a><a href="data-trading.html">数据交易</a></div></div><div class="copyright"><span>主办单位：待确认</span><span>© 2026 汶上区域基础设施门户</span></div></div></footer>
   <script>
     const trades=[
-      {no:'TL-JY-20261009-001',product:'智慧园林资源空间分析产品',buyer:'汶上县园林绿化服务中心',domain:'城市治理',form:'数据集',date:'2026-10-09'},
-      {no:'TL-JY-20261008-002',product:'环卫收运运行监管API',buyer:'汶上县环境卫生管理中心',domain:'城市治理',form:'数据接口',date:'2026-10-08'},
-      {no:'TL-JY-20261006-003',product:'停充一体化运营分析报告',buyer:'汶上智慧停车运营有限公司',domain:'交通运输',form:'数据报告',date:'2026-10-06'},
-      {no:'TL-JY-20260928-004',product:'现代农业墒情与农情数据集',buyer:'汶上县农业技术推广中心',domain:'现代农业',form:'数据集',date:'2026-09-28'},
-      {no:'TL-JY-20260921-005',product:'区域商圈客流洞察API',buyer:'汶上智慧物流有限公司',domain:'商贸流通',form:'数据接口',date:'2026-09-21'},
-      {no:'TL-JY-20260915-006',product:'医疗服务资源配置分析报告',buyer:'汶上县卫生健康服务中心',domain:'医疗健康',form:'数据报告',date:'2026-09-15'},
-      {no:'TL-JY-20260910-007',product:'企业公共信用核验接口',buyer:'汶上县普惠金融服务中心',domain:'金融服务',form:'数据接口',date:'2026-09-10'},
-      {no:'TL-JY-20260828-008',product:'重点景区客流分析数据集',buyer:'汶上县文化旅游发展中心',domain:'文化旅游',form:'数据集',date:'2026-08-28'},
-      {no:'TL-JY-20260818-009',product:'城市运行数据分析产品',buyer:'汶上县城市运行管理中心',domain:'城市治理',form:'数据报告',date:'2026-08-18'},
-      {no:'TL-JY-20260806-010',product:'企业用水统计查询接口',buyer:'汶上县企业服务中心',domain:'城市治理',form:'数据接口',date:'2026-08-06'}
+      {no:'TL-JY-20261009-001',product:'智慧园林资源空间分析产品',buyer:'汶上县园林绿化服务中心',domain:'城市治理',date:'2026-10-09'},
+      {no:'TL-JY-20261008-002',product:'环卫收运运行监管API',buyer:'汶上县环境卫生管理中心',domain:'城市治理',date:'2026-10-08'},
+      {no:'TL-JY-20261006-003',product:'停充一体化运营分析报告',buyer:'汶上智慧停车运营有限公司',domain:'交通运输',date:'2026-10-06'},
+      {no:'TL-JY-20260928-004',product:'现代农业墒情与农情数据集',buyer:'汶上县农业技术推广中心',domain:'现代农业',date:'2026-09-28'},
+      {no:'TL-JY-20260921-005',product:'区域商圈客流洞察API',buyer:'汶上智慧物流有限公司',domain:'商贸流通',date:'2026-09-21'},
+      {no:'TL-JY-20260915-006',product:'医疗服务资源配置分析报告',buyer:'汶上县卫生健康服务中心',domain:'医疗健康',date:'2026-09-15'},
+      {no:'TL-JY-20260910-007',product:'企业公共信用核验接口',buyer:'汶上县普惠金融服务中心',domain:'金融服务',date:'2026-09-10'},
+      {no:'TL-JY-20260828-008',product:'重点景区客流分析数据集',buyer:'汶上县文化旅游发展中心',domain:'文化旅游',date:'2026-08-28'},
+      {no:'TL-JY-20260818-009',product:'城市运行数据分析产品',buyer:'汶上县城市运行管理中心',domain:'城市治理',date:'2026-08-18'},
+      {no:'TL-JY-20260806-010',product:'企业用水统计查询接口',buyer:'汶上县企业服务中心',domain:'城市治理',date:'2026-08-06'}
     ];
     const tradeBody=document.getElementById('tradeBody'),tradeCount=document.getElementById('tradeCount'),tradeEmpty=document.getElementById('tradeEmpty'),tradePagination=document.getElementById('tradePagination');
     const state={domain:'all',page:1};
@@ -94,7 +94,7 @@
       const pages=Math.max(1,Math.ceil(list.length/pageSize));
       if(state.page>pages)state.page=pages;
       const visible=list.slice((state.page-1)*pageSize,state.page*pageSize);
-      tradeBody.innerHTML=visible.map((item,index)=>'<tr><td data-label="序号">'+((state.page-1)*pageSize+index+1)+'</td><td data-label="订单编号"><span class="trade-no">'+maskNo(item.no)+'</span></td><td data-label="产品名称"><span class="trade-name">'+item.product+'</span></td><td data-label="数据需方">'+maskBuyer(item.buyer)+'</td><td data-label="应用领域">'+item.domain+'</td><td data-label="交付形式">'+item.form+'</td><td data-label="签署日期">'+item.date+'</td></tr>').join('');
+      tradeBody.innerHTML=visible.map((item,index)=>'<tr><td data-label="序号">'+((state.page-1)*pageSize+index+1)+'</td><td data-label="订单编号"><span class="trade-no">'+maskNo(item.no)+'</span></td><td data-label="产品名称"><span class="trade-name">'+item.product+'</span></td><td data-label="数据需方">'+maskBuyer(item.buyer)+'</td><td data-label="应用领域">'+item.domain+'</td><td data-label="签署日期">'+item.date+'</td></tr>').join('');
       tradeCount.textContent=list.length;
       tradeEmpty.hidden=list.length>0;
       renderPagination(list.length);
