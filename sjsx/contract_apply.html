@@ -367,20 +367,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-start gap-3 mt-4">
-                        <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0 pt-1">其他文件：</label>
-                        <div class="flex-1">
-                            <label for="otherFile" class="inline-flex items-center gap-2 h-8 px-3 border border-dashed border-gray-300 rounded text-[13px] text-[#1c7ffd] cursor-pointer hover:border-[#1c7ffd] transition-colors">
-                                <i class="fa-solid fa-paperclip text-[12px]"></i>上传其他文件（选填）
-                            </label>
-                            <input id="otherFile" type="file" class="hidden" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" onchange="handleOtherFile(this)">
-                            <div id="otherFileName" class="hidden mt-2 text-[13px] text-[#1c7ffd] flex items-center gap-2">
-                                <i class="fa-solid fa-file-lines"></i>
-                                <span></span>
-                                <i class="fa-solid fa-xmark text-gray-400 hover:text-red-500 cursor-pointer" onclick="clearOtherFile()"></i>
-                            </div>
-                        </div>
-                    </div>
                     <div class="flex items-center gap-3 mt-4">
                         <label class="w-[96px] text-right text-[#606266] text-[13px] shrink-0">是否允许公示：</label>
                         <label class="flex items-center gap-2 text-[13px] text-[#303133] cursor-pointer">
@@ -610,7 +596,6 @@
 
         let editingRow = null;
         let uploadedFileName = '';
-        let otherFileNames = '';
 
         function openApplyModal(id) {
             editingRow = id ? document.querySelector('#contractTableBody tr[data-id="' + id + '"]') : null;
@@ -623,7 +608,6 @@
             document.getElementById('orderInfo').innerHTML = '';
             document.getElementById('contractFile').value = '';
             clearContractFile();
-            clearOtherFile();
             document.getElementById('remarkInput').value = '';
 
             document.querySelector('input[name="allowPublic"][value="允许公示"]').checked = true;
@@ -639,11 +623,6 @@
                 if (publicRadio) publicRadio.checked = true;
 
                 if (editingRow.dataset.file) setContractFile(editingRow.dataset.file);
-                if (editingRow.dataset.otherfile) {
-                    otherFileNames = editingRow.dataset.otherfile;
-                    document.querySelector('#otherFileName span').textContent = otherFileNames;
-                    document.getElementById('otherFileName').classList.remove('hidden');
-                }
                 document.getElementById('remarkInput').value = editingRow.dataset.remark || '';
             }
 
@@ -692,20 +671,6 @@
             document.querySelector('#fileName span').textContent = '';
         }
 
-        function handleOtherFile(input) {
-            if (!input.files || !input.files.length) return;
-            otherFileNames = Array.prototype.map.call(input.files, function (file) { return file.name; }).join('、');
-            document.querySelector('#otherFileName span').textContent = otherFileNames;
-            document.getElementById('otherFileName').classList.remove('hidden');
-        }
-
-        function clearOtherFile() {
-            otherFileNames = '';
-            document.getElementById('otherFile').value = '';
-            document.getElementById('otherFileName').classList.add('hidden');
-            document.querySelector('#otherFileName span').textContent = '';
-        }
-
         function submitApply() {
             const key = document.getElementById('orderSelect').value;
             if (!key) {
@@ -734,7 +699,6 @@
                 editingRow.dataset.public = isPublic;
                 editingRow.dataset.orderdate = order.date;
                 editingRow.dataset.file = uploadedFileName;
-                editingRow.dataset.otherfile = otherFileNames;
                 editingRow.dataset.remark = remark;
                 editingRow.cells[1].textContent = key;
                 editingRow.cells[2].textContent = order.product;
@@ -750,7 +714,6 @@
                     contractDrawerData[id].product = order.product;
                     contractDrawerData[id].isPublic = isPublic;
                     contractDrawerData[id].contractFile = uploadedFileName;
-                    contractDrawerData[id].otherFile = otherFileNames;
                     contractDrawerData[id].remark = remark;
                 }
 
@@ -776,7 +739,6 @@
             tr.dataset.status = '待审核';
             tr.dataset.createtime = timeStr;
             tr.dataset.file = uploadedFileName;
-            tr.dataset.otherfile = otherFileNames;
             tr.dataset.remark = remark;
             tr.innerHTML =
                 '<td class="py-3 px-3 text-center whitespace-nowrap"></td>' +
@@ -805,7 +767,6 @@
                 product: order.product,
                 isPublic: isPublic,
                 contractFile: uploadedFileName,
-                otherFile: otherFileNames,
                 remark: remark,
                 summary: '由交易订单 ' + key + ' 生成，合同文件：' + uploadedFileName,
                 records: [
@@ -1018,7 +979,6 @@
                     drawerField('订单日期', d.orderDate || '—') +
                     drawerField('创建时间', d.applyTime || '—') +
                     drawerField('合同文件', '<span class="text-[#1c7ffd]">' + (d.contractFile || '合同扫描件.pdf') + '</span>', 'col-span-2') +
-                    drawerField('其他文件', d.otherFile || '—', 'col-span-2') +
                     drawerField('备注', d.remark || '—', 'col-span-2') +
                 '</div>';
         }
@@ -1075,7 +1035,6 @@
                 data.orderDate = row.dataset.orderdate || data.orderDate;
                 data.applyTime = row.dataset.createtime || data.applyTime;
                 data.contractFile = row.dataset.file || data.contractFile;
-                data.otherFile = row.dataset.otherfile || '';
                 data.remark = row.dataset.remark || '';
                 data.status = row.dataset.status || data.status;
             }

@@ -127,7 +127,7 @@
                                             <div class="space-y-2 mb-3">
                                                 <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="待审核"> 待审核</label>
                                                 <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已通过"> 已通过</label>
-                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已驳回"> 已驳回</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px] text-[#606266]"><input type="checkbox" class="status-check w-3.5 h-3.5" value="已退回"> 已退回</label>
                                             </div>
                                             <div class="flex justify-end gap-3">
                                                 <button type="button" class="text-[#1c7ffd] text-[13px]" onclick="applyStatusFilter()">确定</button>
@@ -204,7 +204,7 @@
             {
                 id: 1, order: 'DD20261128001', product: '企业公共信用核验接口', partner: '铜陵市大数据中心',
                 isPublic: '允许公示', orderDate: '2026-11-28', status: '待审核', applyTime: '2026-11-28 10:20',
-                contractFile: '企业公共信用核验接口_交易合同.pdf', otherFile: '', remark: '',
+                contractFile: '企业公共信用核验接口_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-11-28 10:20', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-11-29 09:40', text: '受理合同录入，待审核', type: 'accept' }
@@ -213,7 +213,7 @@
             {
                 id: 2, order: 'DD20261115002', product: '环卫收运运行监管API', partner: '铜陵市环境卫生管理处',
                 isPublic: '不允许公示', orderDate: '2026-11-15', status: '已通过', applyTime: '2026-11-15 09:10',
-                contractFile: '环卫收运运行监管API_交易合同.pdf', otherFile: '', remark: '',
+                contractFile: '环卫收运运行监管API_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-11-15 09:10', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-11-16 10:05', text: '受理合同录入，待审核', type: 'accept' },
@@ -223,7 +223,7 @@
             {
                 id: 3, order: 'DD20261120003', product: '城市运行综合分析报告', partner: '铜陵市城市管理局',
                 isPublic: '允许公示', orderDate: '2026-11-20', status: '已通过', applyTime: '2026-11-20 09:30',
-                contractFile: '城市运行综合分析报告_交易合同.pdf', otherFile: '', remark: '',
+                contractFile: '城市运行综合分析报告_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-11-20 09:30', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-11-21 10:15', text: '受理合同录入，待审核', type: 'accept' },
@@ -233,7 +233,7 @@
             {
                 id: 4, order: 'DD20261201004', product: '智慧园林资源空间分析产品', partner: '铜陵市园林绿化管理处',
                 isPublic: '不允许公示', orderDate: '2026-12-01', status: '待审核', applyTime: '2026-12-01 14:20',
-                contractFile: '智慧园林资源空间分析产品_交易合同.pdf', otherFile: '', remark: '',
+                contractFile: '智慧园林资源空间分析产品_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-12-01 14:20', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-12-02 09:10', text: '受理合同录入，待审核', type: 'accept' }
@@ -241,8 +241,8 @@
             },
             {
                 id: 5, order: 'DD20261110005', product: '停充一体化运营分析报告', partner: '铜陵市停车管理服务中心',
-                isPublic: '允许公示', orderDate: '2026-11-10', status: '已驳回', applyTime: '2026-11-10 11:30',
-                contractFile: '停充一体化运营分析报告_交易合同.pdf', otherFile: '', remark: '',
+                isPublic: '允许公示', orderDate: '2026-11-10', status: '已退回', applyTime: '2026-11-10 11:30',
+                contractFile: '停充一体化运营分析报告_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-11-10 11:30', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-11-11 09:00', text: '受理合同录入，待审核', type: 'accept' },
@@ -252,7 +252,7 @@
             {
                 id: 6, order: 'DD20261130006', product: '城市交通流量分析接口', partner: '铜陵市交通运输局',
                 isPublic: '允许公示', orderDate: '2026-11-30', status: '待审核', applyTime: '2026-11-30 09:20',
-                contractFile: '城市交通流量分析接口_交易合同.pdf', otherFile: '', remark: '',
+                contractFile: '城市交通流量分析接口_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-11-30 09:20', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-12-01 09:30', text: '受理合同录入，待审核', type: 'accept' }
@@ -261,7 +261,7 @@
             {
                 id: 7, order: 'DD20261028005', product: '企业公共信用核验接口', partner: '铜陵市发展和改革委员会',
                 isPublic: '不允许公示', orderDate: '2026-10-28', status: '已通过', applyTime: '2026-10-28 16:40',
-                contractFile: '企业公共信用核验接口_交易合同.pdf', otherFile: '', remark: '',
+                contractFile: '企业公共信用核验接口_交易合同.pdf', remark: '',
                 records: [
                     { role: '运营机构·张伟', time: '2026-10-28 16:40', text: '提交合同录入', type: 'submit' },
                     { role: '监管机构·李静', time: '2026-10-29 09:00', text: '受理合同录入，待审核', type: 'accept' },
@@ -294,7 +294,7 @@
             const map = {
                 '待审核': 'bg-orange-50 text-orange-600 border-orange-200',
                 '已通过': 'bg-green-50 text-green-600 border-green-200',
-                '已驳回': 'bg-red-50 text-red-600 border-red-200'
+                '已退回': 'bg-red-50 text-red-600 border-red-200'
             };
             const cls = map[status] || 'bg-gray-100 text-gray-500 border-gray-200';
             return '<span class="inline-flex items-center justify-center h-6 px-2.5 ' + cls + ' rounded-sm text-[12px] border">' +
@@ -479,7 +479,7 @@
             return {
                 '待审核': 'text-orange-600',
                 '已通过': 'text-green-600',
-                '已驳回': 'text-red-500'
+                '已退回': 'text-red-500'
             }[status] || 'text-[#606266]';
         }
 
@@ -514,7 +514,6 @@
                     drawerField('订单日期', item.orderDate) +
                     drawerField('创建时间', item.applyTime) +
                     drawerField('合同文件', '<span class="text-[#1c7ffd]">' + item.contractFile + '</span>', 'col-span-2') +
-                    drawerField('其他文件', item.otherFile || '—', 'col-span-2') +
                     drawerField('备注', item.remark || '—', 'col-span-2') +
                 '</div>';
         }
@@ -612,11 +611,11 @@
             if (!item) {
                 return;
             }
-            item.status = '已驳回';
+            item.status = '已退回';
             item.records.push({ role: '监管机构·李静', time: nowStr(), text: '审核驳回', type: 'revert' });
             closeContractDrawer();
             renderAll();
-            showToast('已驳回');
+            showToast('已退回');
         }
 
         document.addEventListener('click', function (e) {
